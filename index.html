@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhriti-Tanvi-Elsa AI Hub + Thakur Prasad Panchang</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1324;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --saffron: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 1200px; margin: auto; }
+    h2, h3, h4 { margin-top: 0; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      background: var(--card); padding: 14px 16px; border-radius: 12px; margin-bottom: 14px; gap: 12px;
+      border: 1px solid #334155;
+    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .wallet-badge {
+      background: var(--card-2); padding: 8px 12px; border-radius: 8px; border: 1px solid #334155;
+      font-size: 0.84rem; line-height: 1.45;
+    }
+    .lang-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--card-2); padding: 7px 10px; border-radius: 8px; border: 1px solid #334155;
+    }
+    .ai-hub {
+      background: linear-gradient(135deg, #1e1b4b, #1e293b);
+      border: 1px solid #6366f1; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    }
+    .ai-input-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+    }
+    .ai-input-row input {
+      flex: 1; min-width: 240px; padding: 12px; font-size: 0.96rem; border: 1px solid #6366f1;
+    }
+    .nav-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 8px; margin-bottom: 16px;
+    }
+    .nav-btn {
+      background: var(--card); color: var(--text); border: 1px solid #334155;
+      padding: 11px 8px; border-radius: 10px; cursor: pointer; font-weight: 600;
+      transition: 0.2s; text-align: center; font-size: 0.84rem;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .nav-btn.saffron-btn:hover, .nav-btn.saffron-btn.active { background: var(--saffron); color: #1f0a00; border-color: var(--saffron); }
+    .nav-btn.astro-btn:hover, .nav-btn.astro-btn.active { background: var(--gold); color: #1f1300; border-color: var(--gold); }
+    .panel {
+      display: none; background: var(--card); padding: 18px; border-radius: 12px;
+      margin-bottom: 16px; border: 1px solid #334155;
+    }
+    .panel.active, .panel.keep-visible { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 6px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155;
+      background: var(--card-2); color: var(--text); outline: none; font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .btn {
+      display: inline-block; text-decoration: none;
+      padding: 9px 13px; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 600; margin: 5px 5px 5px 0; background: var(--accent); color: #0f172a;
+      font-size: 0.85rem; transition: 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-sm { padding: 5px 9px; font-size: 0.77rem; margin: 3px 3px 3px 0; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-gold { background: var(--gold); color: #1f1300; }
+    .btn-saffron { background: var(--saffron); color: #fff; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-amber { background: var(--amber); color: #1f1300; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid #475569; }
+    .freq-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .freq-btn.playing { background: var(--green); color: #052e16; border-color: var(--green); }
+    .step-box {
+      margin-top: 12px; padding: 14px; background: var(--card-2);
+      border: 1px dashed #475569; border-radius: 10px;
+    }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .subtab-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid #475569;
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+    }
+    .subtab-btn.active { background: var(--gold); color: #1f1300; border-color: var(--gold); }
+    .astro-sub { display: none; }
+    .astro-sub.active { display: block; }
+    .hidden { display: none; }
+    .output-box {
+      margin-top: 12px; padding: 14px; background: var(--card-2); border-radius: 8px;
+      border-left: 4px solid var(--accent); white-space: pre-wrap; font-size: 0.9rem; line-height: 1.55;
+    }
+    .output-gold { border-left-color: var(--gold); }
+    .output-saffron { border-left-color: var(--saffron); }
+    .output-purple { border-left-color: var(--purple); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+    .cal-head {
+      text-align: center; font-weight: 700; font-size: 0.8rem; color: var(--gold);
+      padding: 6px 2px; background: var(--card-2); border-radius: 6px;
+    }
+    .cal-cell {
+      background: var(--card-2); border: 1px solid #334155; border-radius: 8px;
+      padding: 6px; min-height: 66px; cursor: pointer; font-size: 0.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cal-cell:hover { border-color: var(--saffron); }
+    .cal-cell.selected { border: 2px solid var(--gold); background: #291d09; }
+    .cal-cell.today { box-shadow: inset 0 0 0 1px var(--accent); }
+    .cal-cell.empty { background: transparent; border: none; cursor: default; }
+    .cal-day-num { font-size: 0.95rem; font-weight: 700; }
+    .cal-tithi { color: var(--muted); font-size: 0.7rem; }
+    .cal-fest { color: var(--saffron); font-weight: 600; font-size: 0.68rem; }
+    .sms-log {
+      background: var(--card-2); padding: 12px; border-radius: 10px; border: 1px solid #334155;
+      max-height: 220px; overflow-y: auto; font-size: 0.84rem;
+    }
+    .sms-item { border-bottom: 1px solid #1e293b; padding: 8px 0; }
+    .elsa-frame { width: 100%; height: 450px; border: 1px solid #334155; border-radius: 10px; background: #fff; margin-top: 10px; }
+    .disclaimer { font-size: 0.78rem; color: var(--amber); margin-top: 8px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; max-width: 360px;
+      background: #0ea5e9; color: #082f49; padding: 14px 16px; border-radius: 10px;
+      font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.45); z-index: 9999; display: none; font-size: 0.88rem;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
+      align-items: center; justify-content: center; z-index: 9998; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--card); border: 1px solid #475569; border-radius: 12px; padding: 20px; max-width: 500px; width: 100%; }
+    @media (max-width: 600px) { .cal-cell { min-height: 52px; padding: 4px; } .cal-tithi { display: none; } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h2 id="uiTitle" style="margin-bottom:4px;">🌟 Dhriti-Tanvi-Elsa AI Hub</h2>
+      <small style="color:var(--muted);">
+        Original Link:
+        <a href="https://dhriti-tanvi-elsa-new.vercel.app/" target="_blank" rel="noopener" style="color:var(--accent);">
+          https://dhriti-tanvi-elsa-new.vercel.app/
+        </a>
+      </small>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-bar">
+        <span style="font-size:0.84rem;">🌐 <strong>Language (110+):</strong></span>
+        <select id="globalLangSelect" onchange="changeGlobalLanguage()" style="width:auto; min-width:170px; padding:6px 8px;"></select>
+        <div id="google_translate_element" style="display:none;"></div>
+      </div>
+
+      <button class="btn btn-purple btn-sm" onclick="openAiModal()">⚙️ Gemini / ChatGPT Key</button>
+      <a class="btn btn-green btn-sm" href="https://dhriti-tanvi-elsa-new.vercel.app/" target="_blank" rel="noopener">🔗 Open Elsa App ↗</a>
+
+      <div class="wallet-badge">
+        Merchant: <strong>Mr Anshu Triwedi</strong> (8210422848)<br/>
+        Balance: <strong style="color:var(--green);">₹<span id="walletBalance">25000.00</span></strong>
+        <button class="btn btn-outline btn-sm" onclick="resetWallet()">Reset ₹25k</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL AI ASSISTANT (EVERY WORK VIA AI IN ANY LANGUAGE) -->
+  <div class="ai-hub">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+      <h3 style="margin:0;">🤖 Universal AI Assistant — Ask Anything or Do Any Work (All 110+ Languages)</h3>
+      <span id="aiModeBadge" style="font-size:0.78rem; color:var(--gold);">Mode: Built-in Smart AI + Action Router</span>
+    </div>
+    <div class="ai-input-row">
+      <input id="universalAiInput" placeholder="Ask anything in any language: e.g. 'Play 93.5 FM', '2027 Hindu New Year', 'Recharge 9876543210 299', 'Fever medicine', 'What is AI?'" onkeydown="if(event.key==='Enter') runUniversalAI()" />
+      <button class="btn btn-purple" onclick="runUniversalAI()">⚡ Ask AI & Execute</button>
+      <button class="btn" onclick="voiceUniversalAI()">🎤 Speak (Any Language)</button>
+      <button class="btn btn-outline" onclick="speakUniversalReply()">🔊 Listen Reply</button>
+    </div>
+    <div style="margin-top:8px;">
+      <small style="color:var(--muted);">Quick AI Commands:</small>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Play 93.5 FM')">📻 Play 93.5 FM</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Aaj ka Thakur Prasad Panchang aur Dosha batao')">📅 Today Panchang</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Check Hindu New Year 2027')">🎊 2027 Hindu New Year</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('I have fever and body ache, suggest doctor and medicine')">🩺 Fever Treatment</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Recharge 9876543210 with 299 Jio')">📱 Recharge ₹299</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Book railway ticket Patna to New Delhi 1250')">🚆 Book Train</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Check ration card OTP')">🌾 Ration OTP</button>
+      <button class="btn btn-outline btn-sm" onclick="quickAI('Update Aadhaar mobile number')">🪪 Aadhaar OTP</button>
+    </div>
+    <div id="universalAiOutput" class="output-box output-purple">🤖 Namaste! Ask me anything or command any service above in any of the 110+ languages. I will perform the task and reply in your chosen language.</div>
+    <div id="aiActionSlot" style="margin-top:6px;"></div>
+  </div>
+
+  <!-- NAVIGATION BUTTONS -->
+  <div class="nav-grid">
+    <button class="nav-btn active" id="nav-elsa" onclick="showPanel('elsa', this)">🏠 Elsa Portal</button>
+    <button class="nav-btn saffron-btn" id="nav-panchang" onclick="showPanel('panchang', this)">📅 Thakur Prasad & Calendar</button>
+    <button class="nav-btn astro-btn" id="nav-astro" onclick="showPanel('astrology', this)">🪐 Panditji Astrology</button>
+    <button class="nav-btn" id="nav-fm" onclick="showPanel('fm', this)">📻 FM Radio</button>
+    <button class="nav-btn" id="nav-doc" onclick="showPanel('doctor', this)">🩺 Doctor & Medicine</button>
+    <button class="nav-btn" id="nav-pay" onclick="showPanel('recharge', this)">📱 Transfer & Recharge</button>
+    <button class="nav-btn" id="nav-travel" onclick="showPanel('travel', this)">🚆✈️🚌 Travel Booking</button>
+    <button class="nav-btn" id="nav-ration" onclick="showPanel('ration', this)">🌾 Ration Check (OTP)</button>
+    <button class="nav-btn" id="nav-aadhaar" onclick="showPanel('aadhaar', this)">🪪 Aadhaar Update (OTP)</button>
+    <button class="nav-btn" id="nav-hub" onclick="showPanel('allhub', this)">➕ All Buttons Hub</button>
+  </div>
+
+  <!-- 0. ORIGINAL ELSA PORTAL -->
+  <div id="elsa" class="panel active">
+    <h3>🏠 Dhriti-Tanvi-Elsa Original Portal</h3>
+    <a class="btn" href="https://dhriti-tanvi-elsa-new.vercel.app/" target="_blank" rel="noopener">
+      🚀 Launch https://dhriti-tanvi-elsa-new.vercel.app/ ↗
+    </a>
+    <button class="btn btn-outline" onclick="document.getElementById('elsaIframe').src='https://dhriti-tanvi-elsa-new.vercel.app/'">
+      🔄 Reload Frame
+    </button>
+    <iframe id="elsaIframe" class="elsa-frame" src="https://dhriti-tanvi-elsa-new.vercel.app/" title="Dhriti Tanvi Elsa App"></iframe>
+  </div>
+
+  <!-- 1. THAKUR PRASAD PANCHANG & ANY-YEAR CALENDAR -->
+  <div id="panchang" class="panel">
+    <h3>📅 Thakur Prasad Panchang & All-Year Calendar (Every Day, Moment & Person)</h3>
+    <div class="grid-4">
+      <div><label>Year (1900–2200)</label><input id="tpYear" type="number" min="1900" max="2200" value="2026" onchange="renderTPCalendar()" /></div>
+      <div>
+        <label>Month</label>
+        <select id="tpMonth" onchange="renderTPCalendar()">
+          <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+          <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+          <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+          <option value="9">October</option><option value="10">November</option><option value="11" selected>December</option>
+        </select>
+      </div>
+      <div><label>Exact Moment (IST)</label><input id="tpTime" type="time" value="12:00" onchange="refreshSelectedTPDay()" /></div>
+      <div>
+        <label>City</label>
+        <select id="tpCity" onchange="refreshSelectedTPDay()">
+          <option value="25.3176,82.9739">Varanasi / Kashi (Thakur Prasad Base)</option>
+          <option value="25.5941,85.1376">Patna (Bihar)</option>
+          <option value="28.6139,77.2090">New Delhi</option>
+          <option value="26.8467,80.9462">Lucknow (UP)</option>
+          <option value="19.0760,72.8777">Mumbai</option>
+          <option value="22.5726,88.3639">Kolkata</option>
+          <option value="12.9716,77.5946">Bengaluru</option>
+          <option value="13.0827,80.2707">Chennai</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:6px;">
+      <div>
+        <label>Personal Chandra Bal for Any Person (Select Rashi)</label>
+        <select id="tpPersonRashi" onchange="refreshSelectedTPDay()">
+          <option value="">-- General (All Rashis) --</option>
+          <option value="0">Mesha (Aries)</option><option value="1">Vrishabha (Taurus)</option>
+          <option value="2">Mithuna (Gemini)</option><option value="3">Karka (Cancer)</option>
+          <option value="4">Simha (Leo)</option><option value="5">Kanya (Virgo)</option>
+          <option value="6">Tula (Libra)</option><option value="7">Vrishchika (Scorpio)</option>
+          <option value="8">Dhanu (Sagittarius)</option><option value="9">Makara (Capricorn)</option>
+          <option value="10">Kumbha (Aquarius)</option><option value="11">Meena (Pisces)</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end; flex-wrap:wrap;">
+        <button class="btn btn-saffron" onclick="jumpToTodayTP()">📍 Today's Panchang</button>
+        <button class="btn btn-gold" onclick="showNewYearInfo()">🎊 Check Hindu & English New Year</button>
+        <button class="btn btn-green" onclick="downloadTPPanchang()">⬇ Download Panchang</button>
+      </div>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-head">Sun (Ravi)</div><div class="cal-head">Mon (Som)</div><div class="cal-head">Tue (Mangal)</div>
+      <div class="cal-head">Wed (Budh)</div><div class="cal-head">Thu (Guru)</div><div class="cal-head">Fri (Shukra)</div>
+      <div class="cal-head">Sat (Shani)</div>
+    </div>
+    <div class="cal-grid" id="tpCalGrid"></div>
+    <div id="tpOutput" class="output-box output-saffron">Click any date on the calendar above to view Thakur Prasad Panchang, Dosha, Choghadiya & Hora.</div>
+  </div>
+
+  <!-- 2. PANDITJI ASTROLOGY -->
+  <div id="astrology" class="panel">
+    <h3>🪐 Panditji Vedic Jyotish & Kundli Kendra</h3>
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="showAstroTab('kundliTab', this)">📜 Janam Kundli & Rashi</button>
+      <button class="subtab-btn" onclick="showAstroTab('milanTab', this)">💑 Kundli Milan (36 Gun)</button>
+      <button class="subtab-btn" onclick="showAstroTab('askPanditTab', this)">🙏 Ask Panditji (AI + Voice)</button>
+    </div>
+    <div id="kundliTab" class="astro-sub active">
+      <div class="grid-2">
+        <div><label>Full Name</label><input id="astName" placeholder="e.g. Anshu Triwedi / Dhriti" /></div>
+        <div>
+          <label>Birth City</label>
+          <select id="astCity">
+            <option value="25.5941,85.1376">Patna (Bihar)</option><option value="25.3176,82.9739">Varanasi (Kashi)</option>
+            <option value="28.6139,77.2090">New Delhi</option><option value="26.8467,80.9462">Lucknow</option>
+            <option value="19.0760,72.8777">Mumbai</option><option value="22.5726,88.3639">Kolkata</option>
+            <option value="12.9716,77.5946">Bengaluru</option><option value="13.0827,80.2707">Chennai</option>
+          </select>
+        </div>
+        <div><label>Date of Birth</label><input id="astDob" type="date" /></div>
+        <div><label>Time of Birth (IST)</label><input id="astTob" type="time" value="12:00" /></div>
+      </div>
+      <button class="btn btn-gold" onclick="calculateKundli()">🪐 Generate Accurate Vedic Kundli</button>
+      <button class="btn btn-green hidden" id="kundliDownloadBtn" onclick="downloadKundli()">⬇ Download Kundli</button>
+      <div id="kundliOutput" class="output-box output-gold">Enter Birth Date, Time & City to calculate Lagna, Rashi, Nakshatra, Mahadasha & Remedies.</div>
+    </div>
+    <div id="milanTab" class="astro-sub">
+      <div class="grid-2">
+        <div class="step-box" style="margin-top:0;">
+          <h4>👨 Boy (Var)</h4>
+          <label>Name</label><input id="boyName" placeholder="Boy Name" />
+          <label>DOB</label><input id="boyDob" type="date" />
+          <label>Time (IST)</label><input id="boyTob" type="time" value="12:00" />
+        </div>
+        <div class="step-box" style="margin-top:0;">
+          <h4>👩 Girl (Vadhu)</h4>
+          <label>Name</label><input id="girlName" placeholder="Girl Name" />
+          <label>DOB</label><input id="girlDob" type="date" />
+          <label>Time (IST)</label><input id="girlTob" type="time" value="12:00" />
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="calculateGunMilan()">💑 Calculate 36-Gun Ashtakoota Milan</button>
+      <div id="milanOutput" class="output-box output-gold">Enter both Birth Dates & Times to check 36-Gun matching.</div>
+    </div>
+    <div id="askPanditTab" class="astro-sub">
+      <div class="grid-2">
+        <div>
+          <label>Topic</label>
+          <select id="panditTopic">
+            <option value="general">General Life & Bhavishya</option><option value="career">Job & Career</option>
+            <option value="marriage">Marriage & Relationship</option><option value="business">Business & Wealth</option>
+            <option value="health">Health & Peace</option><option value="dosha">Shani / Mangal / Rahu / Panchak Upay</option>
+            <option value="vastu">Vastu & Griha Pravesh</option>
+          </select>
+        </div>
+        <div>
+          <label>Rashi</label>
+          <select id="panditRashiOverride">
+            <option value="">Use Kundli Rashi / General</option>
+            <option value="0">Mesha</option><option value="1">Vrishabha</option><option value="2">Mithuna</option>
+            <option value="3">Karka</option><option value="4">Simha</option><option value="5">Kanya</option>
+            <option value="6">Tula</option><option value="7">Vrishchika</option><option value="8">Dhanu</option>
+            <option value="9">Makara</option><option value="10">Kumbha</option><option value="11">Meena</option>
+          </select>
+        </div>
+      </div>
+      <label>Ask Panditji (Any Language)</label>
+      <textarea id="panditQuestion" rows="2" placeholder="Ask any astrology question..."></textarea>
+      <button class="btn btn-gold" onclick="askPanditji(false)">🙏 Ask Panditji</button>
+      <button class="btn" onclick="voiceAskPanditji()">🎤 Speak Question</button>
+      <button class="btn btn-outline" onclick="speakPanditReply()">🔊 Listen Reply</button>
+      <div id="panditReplyOutput" class="output-box output-gold">Namaste Yajman 🙏 Ask any question above.</div>
+    </div>
+  </div>
+
+  <!-- 3. FM RADIO -->
+  <div id="fm" class="panel">
+    <h3>📻 FM Radio & Voice Control</h3>
+    <div class="grid-2">
+      <div>
+        <label>Location / City Channels</label>
+        <select id="fmLocation" onchange="updateLocationChannels()">
+          <option value="All India">All Locations (India)</option><option value="Delhi NCR">Delhi NCR</option>
+          <option value="Mumbai">Mumbai</option><option value="Patna">Patna / Bihar</option>
+          <option value="Lucknow">Lucknow / UP</option><option value="Kolkata">Kolkata</option>
+          <option value="Bengaluru">Bengaluru</option><option value="Chennai">Chennai</option>
+        </select>
+      </div>
+      <div><label>Custom Live Stream URL (.mp3/.m3u8)</label><input id="customStreamUrl" placeholder="Paste public stream URL or use test audio" /></div>
+    </div>
+    <div class="freq-list">
+      <button class="btn btn-outline freq-btn" data-freq="91.1" onclick="selectFM('91.1')">91.1 FM</button>
+      <button class="btn btn-outline freq-btn" data-freq="92.7" onclick="selectFM('92.7')">92.7 FM</button>
+      <button class="btn btn-outline freq-btn" data-freq="93.5" onclick="selectFM('93.5')">93.5 FM</button>
+      <button class="btn btn-outline freq-btn" data-freq="100.8" onclick="selectFM('100.8')">100.8 FM</button>
+      <button class="btn btn-outline freq-btn" data-freq="104.8" onclick="selectFM('104.8')">104.8 FM</button>
+    </div>
+    <div>
+      <button class="btn btn-green" onclick="fmStart()">▶ Start</button>
+      <button class="btn" onclick="fmPlay()">Play</button>
+      <button class="btn btn-amber" onclick="fmPause()">⏸ Pause</button>
+      <button class="btn btn-red" onclick="fmStop()">⏹ Stop</button>
+      <button class="btn btn-outline" id="muteBtn" onclick="fmToggleMute()">🔇 Mute</button>
+      <button class="btn btn-red" id="recBtn" onclick="fmToggleRecord()">⏺ Record</button>
+      <button class="btn" onclick="startVoiceFM()">🎤 Voice Command</button>
+    </div>
+    <audio id="fmAudio" crossorigin="anonymous"></audio>
+    <div id="fmStatus" class="output-box">Status: Ready.</div>
+    <div id="recDownloadArea" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- 4. DOCTOR & MEDICINE -->
+  <div id="doctor" class="panel">
+    <h3>🩺 Doctor Consultation, Medicine & Treatment (AI Enabled)</h3>
+    <div class="grid-2">
+      <div>
+        <label>Condition / Symptom</label>
+        <select id="symptomSelect" onchange="showTreatment()">
+          <option value="">-- Choose Symptom --</option>
+          <option value="fever">Fever & Body Pain</option><option value="cold">Cold, Cough & Sore Throat</option>
+          <option value="acidity">Acidity, Gas & Stomach Ache</option><option value="bp">High Blood Pressure</option>
+          <option value="diabetes">Blood Sugar / Diabetes</option><option value="skin">Skin Allergy / Rash</option>
+        </select>
+      </div>
+      <div><label>Patient Name & Age</label><input id="patientInfo" placeholder="e.g. Dhriti, 24 yrs" /></div>
+    </div>
+    <label>Describe Any Health Question (AI replies in selected language)</label>
+    <input id="customSymptom" placeholder="e.g. headache and weakness since morning" />
+    <button class="btn" onclick="showTreatment()">Show Doctor & Medicine</button>
+    <button class="btn btn-green hidden" id="docDownloadBtn" onclick="downloadDoctorSlip()">⬇ Download Advice Slip</button>
+    <div id="doctorOutput" class="output-box">Select or describe symptoms above.</div>
+    <div class="disclaimer">Medical Disclaimer: Informational only. Always consult a registered doctor.</div>
+  </div>
+
+  <!-- 5. TRANSFER & RECHARGE -->
+  <div id="recharge" class="panel">
+    <h3>📱 Transfer Money & Recharge Any Mobile SIM</h3>
+    <div class="grid-2">
+      <div>
+        <label>Type</label>
+        <select id="payAction" onchange="toggleRechargePlans()">
+          <option value="Mobile Recharge">Mobile Recharge (Any SIM)</option>
+          <option value="Money Transfer">Transfer Money</option>
+        </select>
+      </div>
+      <div>
+        <label>SIM Operator / Mode</label>
+        <select id="simOperator"><option>Jio</option><option>Airtel</option><option>Vi (Vodafone Idea)</option><option>BSNL</option><option>UPI / Bank Transfer</option></select>
+      </div>
+      <div><label>Customer 10-Digit Mobile</label><input id="custPhone" type="tel" maxlength="10" placeholder="10-digit customer mobile" /></div>
+      <div><label>Amount (₹)</label><input id="payAmount" type="number" min="1" placeholder="e.g. 299" /></div>
+    </div>
+    <div id="planChips" style="margin:6px 0;">
+      <button class="btn btn-outline btn-sm" onclick="setAmount(199)">₹199</button>
+      <button class="btn btn-outline btn-sm" onclick="setAmount(299)">₹299</button>
+      <button class="btn btn-outline btn-sm" onclick="setAmount(666)">₹666</button>
+      <button class="btn btn-outline btn-sm" onclick="setAmount(799)">₹799</button>
+    </div>
+    <button class="btn btn-green" onclick="processPayment()">Deduct from 8210422848 & Process</button>
+    <div id="rechargeOutput" class="output-box">Enter customer mobile and amount (Demo Mode).</div>
+  </div>
+
+  <!-- 6. TRAVEL BOOKING -->
+  <div id="travel" class="panel">
+    <h3>🚆✈️🚌 Railway, Flight & Bus Ticket Booking</h3>
+    <div class="grid-2">
+      <div><label>Mode</label><select id="travelMode"><option value="Railway">🚆 Railway</option><option value="Flight">✈️ Flight</option><option value="Bus">🚌 Bus</option></select></div>
+      <div><label>Date</label><input id="travelDate" type="date" /></div>
+      <div><label>Customer Name</label><input id="travelCustName" placeholder="Passenger Full Name" /></div>
+      <div><label>Customer 10-Digit Mobile</label><input id="travelCustPhone" type="tel" maxlength="10" placeholder="10-digit mobile" /></div>
+      <div><label>From (Starting Location)</label><input id="travelFrom" placeholder="e.g. Patna" /></div>
+      <div><label>To (Destination Location)</label><input id="travelTo" placeholder="e.g. New Delhi" /></div>
+      <div><label>Fare (₹)</label><input id="travelFare" type="number" min="1" placeholder="e.g. 1450" /></div>
+    </div>
+    <button class="btn btn-green" onclick="bookTicket()">Book Ticket & Deduct from 8210422848</button>
+    <button class="btn hidden" id="ticketDownloadBtn" onclick="downloadTicket()">⬇ Download Ticket</button>
+    <div id="travelOutput" class="output-box">Fill route & passenger details (Demo Mode).</div>
+  </div>
+
+  <!-- 7. RATION CHECK WITH OTP -->
+  <div id="ration" class="panel">
+    <h3>🌾 Ration Card Check & Download (Customer Mobile OTP)</h3>
+    <div class="grid-2">
+      <div><label>Ration Card Number</label><input id="rationNo" placeholder="e.g. 101200458912" /></div>
+      <div>
+        <label>State</label>
+        <select id="rationState"><option>Bihar</option><option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option><option>West Bengal</option><option>Other State</option></select>
+      </div>
+      <div><label>Customer 10-Digit Mobile</label><input id="rationPhone" type="tel" maxlength="10" placeholder="10-digit mobile for OTP" /></div>
+    </div>
+    <button class="btn" onclick="sendRationOTP()">📩 Send OTP to Customer Mobile</button>
+    <a class="btn btn-outline" href="https://nfsa.gov.in/" target="_blank" rel="noopener">Official NFSA Portal ↗</a>
+    <div id="rationOtpSection" class="step-box hidden">
+      <h4>🔐 Step 2: Enter Customer Mobile OTP</h4>
+      <div class="grid-2">
+        <div><input id="rationOtpInput" type="text" maxlength="6" placeholder="6-digit OTP" /></div>
+        <div><button class="btn btn-green" onclick="verifyRationOTP()">✅ Verify OTP</button><button class="btn btn-outline" onclick="sendRationOTP()">🔄 Resend</button></div>
+      </div>
+    </div>
+    <button class="btn btn-green hidden" id="rationDownloadBtn" onclick="downloadRationSlip()">⬇ Download Ration Slip</button>
+    <div id="rationOutput" class="output-box">Enter Ration Card Number & Customer Mobile, then click Send OTP.</div>
+  </div>
+
+  <!-- 8. AADHAAR UPDATE WITH OTP -->
+  <div id="aadhaar" class="panel">
+    <h3>🪪 Aadhaar Card Correction & Update (Aadhaar + Mobile OTP)</h3>
+    <div class="grid-2">
+      <div><label>12-Digit Aadhaar Number</label><input id="aaNumber" type="text" maxlength="12" placeholder="12-digit Aadhaar" /></div>
+      <div><label>Customer 10-Digit Mobile</label><input id="aaCurrentPhone" type="tel" maxlength="10" placeholder="10-digit mobile for OTP" /></div>
+    </div>
+    <button class="btn" onclick="sendAadhaarOTP()">📩 Send Aadhaar OTP</button>
+    <a class="btn btn-outline" href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">Official UIDAI Portal ↗</a>
+    <div id="aaOtpSection" class="step-box hidden">
+      <h4>🔐 Step 2: Verify Aadhaar OTP</h4>
+      <div class="grid-2">
+        <div><input id="aaOtpInput" type="text" maxlength="6" placeholder="6-digit OTP" /></div>
+        <div><button class="btn btn-green" onclick="verifyAadhaarOTP()">✅ Verify OTP</button><button class="btn btn-outline" onclick="sendAadhaarOTP()">🔄 Resend</button></div>
+      </div>
+    </div>
+    <div id="aaEditSection" class="step-box hidden">
+      <h4>✏ Step 3: Enter Details to Update</h4>
+      <div class="grid-2">
+        <div><label>Full Name</label><input id="aaName" placeholder="Full Name" /></div>
+        <div><label>New Contact Number</label><input id="aaNewPhone" type="tel" maxlength="10" placeholder="New 10-digit mobile" /></div>
+        <div>
+          <label>Category</label>
+          <select id="aaField"><option>Contact / Mobile Number Update</option><option>Address Correction</option><option>Name Correction</option><option>DOB / Gender Update</option><option>Multiple Details</option></select>
+        </div>
+        <div><label>DOB / Gender</label><input id="aaDob" placeholder="e.g. 15-08-1998 / Female" /></div>
+      </div>
+      <label>New Address / Details</label>
+      <textarea id="aaDetails" rows="2" placeholder="House No, Street, City, State, PIN..."></textarea>
+      <button class="btn btn-green" onclick="submitAadhaarUpdate()">✅ Generate Updated Aadhaar Output</button>
+      <button class="btn hidden" id="aaDownloadBtn" onclick="downloadAadhaarSlip()">⬇ Download Update Slip</button>
+    </div>
+    <div id="aadhaarOutput" class="output-box">Enter 12-digit Aadhaar & 10-digit Mobile, then click Send Aadhaar OTP.</div>
+  </div>
+
+  <!-- 9. ALL BUTTONS HUB -->
+  <div id="allhub" class="panel">
+    <h3>➕ Quick Buttons for All Services</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a class="btn btn-green" href="https://dhriti-tanvi-elsa-new.vercel.app/" target="_blank" rel="noopener">🌐 Open Elsa Portal ↗</a>
+      <button class="btn btn-saffron" onclick="jumpTo('panchang')">📅 Thakur Prasad Panchang & Calendar</button>
+      <button class="btn btn-gold" onclick="jumpTo('astrology')">🪐 Panditji Astrology & Kundli</button>
+      <button class="btn" onclick="jumpTo('fm')">📻 FM 91.1 / 92.7 / 93.5 / 100.8 / 104.8</button>
+      <button class="btn" onclick="jumpTo('doctor')">🩺 Doctor & Medicine</button>
+      <button class="btn" onclick="jumpTo('recharge')">📱 Mobile Recharge & Money Transfer</button>
+      <button class="btn" onclick="jumpTo('travel')">🚆✈️🚌 Railway / Flight / Bus Booking</button>
+      <button class="btn" onclick="jumpTo('ration')">🌾 Ration Check (OTP)</button>
+      <button class="btn" onclick="jumpTo('aadhaar')">🪪 Aadhaar Update (OTP)</button>
+    </div>
+  </div>
+
+  <!-- SIMULATED SMS INBOX -->
+  <div class="panel keep-visible">
+    <h3>📩 Simulated Mobile SMS Inbox (Customer & Mr Anshu Triwedi - 8210422848)</h3>
+    <div id="smsLog" class="sms-log">
+      <div class="sms-item">Ready: All OTPs, Recharge alerts, and Ticket notifications arrive here instantly.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AI KEY MODAL -->
+<div id="aiModal" class="modal-bg">
+  <div class="modal-card">
+    <h3>⚙️ Connect Live Gemini or ChatGPT API</h3>
+    <p style="font-size:0.84rem; color:var(--muted);">
+      Add your Gemini or OpenAI API key (stored locally in your browser only) so the Universal AI, Panditji & Doctor answer any question in the world in all 110+ languages.
+    </p>
+    <label>Provider</label>
+    <select id="aiProvider">
+      <option value="none">Built-in Local AI Router (No Key Needed)</option>
+      <option value="gemini">Google Gemini API</option>
+      <option value="openai">OpenAI ChatGPT API</option>
+    </select>
+    <label>API Key</label>
+    <input id="aiApiKey" type="password" placeholder="Paste Gemini (AIza...) or OpenAI (sk-...) key" />
+    <div style="margin-top:12px;">
+      <button class="btn btn-green" onclick="saveAiConfig()">💾 Save</button>
+      <button class="btn btn-outline" onclick="closeAiModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBanner" class="toast"></div>
+
+<script>
+  const ADMIN_NAME = "Mr Anshu Triwedi";
+  const ADMIN_PHONE = "8210422848";
+  let wallet = 25000.00, toastTimer = null, lastUniversalReply = "";
+
+  // =========================================================================
+  // 110+ LANGUAGES + GOOGLE TRANSLATE + VOICE LOCALE MAPPING
+  // =========================================================================
+  const LANGUAGES_110 = [
+    ["en","English"], ["hi","हिन्दी (Hindi)"], ["sa","संस्कृतम् (Sanskrit)"], ["bho","भोजपुरी (Bhojpuri)"],
+    ["mai","मैथिली (Maithili)"], ["bn","বাংলা (Bengali)"], ["mr","मराठी (Marathi)"], ["gu","ગુજરાતી (Gujarati)"],
+    ["ta","தமிழ் (Tamil)"], ["te","తెలుగు (Telugu)"], ["kn","ಕನ್ನಡ (Kannada)"], ["ml","മലയാളം (Malayalam)"],
+    ["pa","ਪੰਜਾਬੀ (Punjabi)"], ["or","ଓଡ଼ିଆ (Odia)"], ["as","অসমীয়া (Assamese)"], ["ur","اردو (Urdu)"],
+    ["ne","नेपाली (Nepali)"], ["sd","سنڌي (Sindhi)"], ["kok","कोंकणी (Konkani)"], ["mni-Mtei","মৈতৈলোন্ (Manipuri)"],
+    ["doi","डोगरी (Dogri)"], ["ks","कॉशुर (Kashmiri)"], ["ar","العربية (Arabic)"], ["es","Español (Spanish)"],
+    ["fr","Français (French)"], ["de","Deutsch (German)"], ["pt","Português (Portuguese)"], ["ru","Русский (Russian)"],
+    ["zh-CN","中文 简体 (Chinese)"], ["zh-TW","中文 繁體 (Traditional)"], ["ja","日本語 (Japanese)"], ["ko","한국어 (Korean)"],
+    ["it","Italiano (Italian)"], ["nl","Nederlands (Dutch)"], ["tr","Türkçe (Turkish)"], ["th","ไทย (Thai)"],
+    ["vi","Tiếng Việt (Vietnamese)"], ["id","Bahasa Indonesia"], ["ms","Bahasa Melayu"], ["tl","Filipino / Tagalog"],
+    ["fa","فارسی (Persian)"], ["sw","Kiswahili (Swahili)"], ["pl","Polski (Polish)"], ["uk","Українська (Ukrainian)"],
+    ["el","Ελληνικά (Greek)"], ["iw","עברית (Hebrew)"], ["cs","Čeština (Czech)"], ["ro","Română (Romanian)"],
+    ["hu","Magyar (Hungarian)"], ["sv","Svenska (Swedish)"], ["no","Norsk (Norwegian)"], ["da","Dansk (Danish)"],
+    ["fi","Suomi (Finnish)"], ["bg","Български (Bulgarian)"], ["hr","Hrvatski (Croatian)"], ["sr","Српски (Serbian)"],
+    ["sk","Slovenčina (Slovak)"], ["sl","Slovenščina (Slovenian)"], ["lt","Lietuvių (Lithuanian)"], ["lv","Latviešu (Latvian)"],
+    ["et","Eesti (Estonian)"], ["is","Íslenska (Icelandic)"], ["ga","Gaeilge (Irish)"], ["cy","Cymraeg (Welsh)"],
+    ["gd","Gàidhlig (Gaelic)"], ["eu","Euskara (Basque)"], ["ca","Català (Catalan)"], ["gl","Galego (Galician)"],
+    ["mt","Malti (Maltese)"], ["sq","Shqip (Albanian)"], ["mk","Македонски (Macedonian)"], ["bs","Bosanski (Bosnian)"],
+    ["ka","ქართული (Georgian)"], ["hy","Հայերեն (Armenian)"], ["az","Azərbaycan (Azerbaijani)"], ["kk","Қазақ (Kazakh)"],
+    ["uz","Oʻzbek (Uzbek)"], ["tg","Тоҷикӣ (Tajik)"], ["ky","Кыргызча (Kyrgyz)"], ["tk","Türkmen (Turkmen)"],
+    ["mn","Монгол (Mongolian)"], ["my","မြန်မာ (Burmese)"], ["km","ខ្មែរ (Khmer)"], ["lo","ລາວ (Lao)"],
+    ["si","සිංහල (Sinhala)"], ["ps","پښتو (Pashto)"], ["ku","Kurdî (Kurdish)"], ["am","አማርኛ (Amharic)"],
+    ["yo","Yorùbá (Yoruba)"], ["ig","Igbo"], ["ha","Hausa"], ["zu","isiZulu (Zulu)"],
+    ["xh","isiXhosa (Xhosa)"], ["so","Soomaali (Somali)"], ["af","Afrikaans"], ["mg","Malagasy"],
+    ["mi","Māori"], ["sm","Samoan"], ["haw","Hawaiian"], ["eo","Esperanto"],
+    ["la","Latina (Latin)"], ["lb","Lëtzebuergesch"], ["co","Corsu (Corsican)"], ["fy","Frysk (Frisian)"],
+    ["yi","ייִדיש (Yiddish)"], ["be","Беларуская (Belarusian)"], ["tt","Татар (Tatar)"], ["ug","ئۇيغۇرچە (Uyghur)"],
+    ["ti","ትግርኛ (Tigrinya)"], ["om","Oromoo (Oromo)"], ["rw","Kinyarwanda"], ["sn","Shona"],
+    ["st","Sesotho"], ["ny","Chichewa"], ["ht","Kreyòl Ayisyen"]
+  ];
+
+  const SPEECH_LOCALES = {
+    en:"en-IN", hi:"hi-IN", bho:"hi-IN", mai:"hi-IN", sa:"hi-IN", bn:"bn-IN", mr:"mr-IN", gu:"gu-IN",
+    ta:"ta-IN", te:"te-IN", kn:"kn-IN", ml:"ml-IN", pa:"pa-IN", ur:"ur-PK", ne:"ne-NP",
+    ar:"ar-SA", es:"es-ES", fr:"fr-FR", de:"de-DE", pt:"pt-BR", ru:"ru-RU", "zh-CN":"zh-CN", ja:"ja-JP", ko:"ko-KR"
+  };
+
+  function getSpeechLocale() {
+    const c = document.getElementById('globalLangSelect').value;
+    return SPEECH_LOCALES[c] || c;
+  }
+
+  function initLanguages() {
+    const sel = document.getElementById('globalLangSelect');
+    LANGUAGES_110.forEach(([code, name]) => {
+      const opt = document.createElement('option');
+      opt.value = code; opt.textContent = name; sel.appendChild(opt);
+    });
+    sel.value = localStorage.getItem('elsaHubLang') || 'en';
+    updateAiBadge();
+  }
+
+  function changeGlobalLanguage() {
+    const code = document.getElementById('globalLangSelect').value;
+    const name = document.getElementById('globalLangSelect').selectedOptions[0].textContent;
+    localStorage.setItem('elsaHubLang', code);
+    const gt = document.querySelector('.goog-te-combo');
+    const gtCode = (code === 'bho' || code === 'mai') ? 'hi' : code;
+    if (gt) { gt.value = gtCode; gt.dispatchEvent(new Event('change')); }
+    else { document.cookie = `googtrans=/en/${gtCode}; path=/`; }
+    showToast(`🌐 Language set to: ${name}`);
+  }
+
+  function googleTranslateElementInit() {
+    if (window.google && google.translate) {
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    }
+  }
+
+  // =========================================================================
+  // AI KEY MODAL & LIVE GEMINI / CHATGPT CALLER
+  // =========================================================================
+  function updateAiBadge() {
+    const p = localStorage.getItem('elsaAiProv') || 'none';
+    const k = localStorage.getItem('elsaAiKey') || '';
+    document.getElementById('aiModeBadge').textContent =
+      (p !== 'none' && k) ? `Mode: Live ${p.toUpperCase()} AI Connected ✅` : `Mode: Built-in Smart AI + Action Router`;
+  }
+  function openAiModal() {
+    document.getElementById('aiProvider').value = localStorage.getItem('elsaAiProv') || 'none';
+    document.getElementById('aiApiKey').value = localStorage.getItem('elsaAiKey') || '';
+    document.getElementById('aiModal').classList.add('open');
+  }
+  function closeAiModal() { document.getElementById('aiModal').classList.remove('open'); }
+  function saveAiConfig() {
+    localStorage.setItem('elsaAiProv', document.getElementById('aiProvider').value);
+    localStorage.setItem('elsaAiKey', document.getElementById('aiApiKey').value.trim());
+    closeAiModal(); updateAiBadge(); showToast("⚙ AI Settings Saved!");
+  }
+
+  async function callLiveAI(systemPrompt, userPrompt) {
+    const prov = localStorage.getItem('elsaAiProv') || 'none';
+    const key = localStorage.getItem('elsaAiKey') || '';
+    if (prov === 'none' || !key) return null;
+    const langName = document.getElementById('globalLangSelect').selectedOptions[0].textContent;
+    const sys = `${systemPrompt} Always reply accurately in ${langName} (or match the exact language of the user's question if different).`;
+    try {
+      if (prov === 'gemini') {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${sys}\n\nUser: ${userPrompt}` }] }] })
+        });
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } else if (prov === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: sys }, { role: 'user', content: userPrompt }] })
+        });
+        const data = await res.json();
+        return data?.choices?.[0]?.message?.content || null;
+      }
+    } catch (e) { return null; }
+    return null;
+  }
+
+  // =========================================================================
+  // UNIVERSAL AI ROUTER (EXECUTES EVERY WORK & ANSWERS ANY QUESTION)
+  // =========================================================================
+  function quickAI(cmd) {
+    document.getElementById('universalAiInput').value = cmd;
+    runUniversalAI();
+  }
+
+  async function runUniversalAI() {
+    const q = document.getElementById('universalAiInput').value.trim();
+    if (!q) return alert("Please type or speak a question or command.");
+    const lq = q.toLowerCase();
+    const out = document.getElementById('universalAiOutput');
+    const slot = document.getElementById('aiActionSlot');
+    slot.innerHTML = "";
+    out.textContent = "🤖 AI is processing your request...";
+
+    // 1. FM RADIO COMMANDS
+    const freqMatch = ["91.1","92.7","93.5","100.8","104.8"].find(f => lq.includes(f));
+    if (freqMatch || lq.includes("fm") || lq.includes("radio")) {
+      jumpTo('fm');
+      if (lq.includes("stop") || lq.includes("band")) {
+        fmStop();
+        lastUniversalReply = "📻 AI Action Executed: FM Radio stopped.";
+      } else if (lq.includes("pause")) {
+        fmPause();
+        lastUniversalReply = "📻 AI Action Executed: FM Radio paused.";
+      } else {
+        selectFM(freqMatch || "93.5");
+        lastUniversalReply = `📻 AI Action Executed: Now playing ${currentChannel.freq} FM (${currentChannel.name}).`;
+      }
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 2. THAKUR PRASAD PANCHANG / CALENDAR / NEW YEAR
+    if (lq.includes("panchang") || lq.includes("thakur") || lq.includes("panchak") || lq.includes("bhadra") ||
+        lq.includes("rahu") || lq.includes("muhurat") || lq.includes("calendar") || lq.includes("new year") || lq.includes("nav varsh")) {
+      jumpTo('panchang');
+      const yrMatch = q.match(/\b(19\d\d|20\d\d|21\d\d)\b/);
+      if (yrMatch) {
+        document.getElementById('tpYear').value = yrMatch[1];
+        renderTPCalendar();
+      }
+      if (lq.includes("new year") || lq.includes("nav varsh")) {
+        showNewYearInfo();
+        lastUniversalReply = document.getElementById('tpOutput').textContent;
+      } else {
+        jumpToTodayTP();
+        lastUniversalReply = document.getElementById('tpOutput').textContent;
+      }
+      out.textContent = `📅 AI Executed Thakur Prasad Panchang:\n\n${lastUniversalReply}`;
+      return;
+    }
+
+    // 3. PANDITJI ASTROLOGY
+    if (lq.includes("kundli") || lq.includes("astro") || lq.includes("pandit") || lq.includes("rashi") ||
+        lq.includes("jyotish") || lq.includes("milan") || lq.includes("shani") || lq.includes("mangal") || lq.includes("shaadi")) {
+      jumpTo('astrology');
+      showAstroTab('askPanditTab', document.querySelectorAll('.subtab-btn')[2]);
+      document.getElementById('panditQuestion').value = q;
+      await askPanditji(false);
+      lastUniversalReply = document.getElementById('panditReplyOutput').textContent;
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 4. DOCTOR & MEDICINE
+    if (lq.includes("fever") || lq.includes("bukhar") || lq.includes("cold") || lq.includes("cough") || lq.includes("acidity") ||
+        lq.includes("gas") || lq.includes("doctor") || lq.includes("medicine") || lq.includes("dawa") || lq.includes("pain") || lq.includes("headache")) {
+      jumpTo('doctor');
+      if (lq.includes("fever") || lq.includes("bukhar")) document.getElementById('symptomSelect').value = "fever";
+      else if (lq.includes("cold") || lq.includes("cough")) document.getElementById('symptomSelect').value = "cold";
+      else if (lq.includes("acidity") || lq.includes("gas")) document.getElementById('symptomSelect').value = "acidity";
+      document.getElementById('customSymptom').value = q;
+      await showTreatment();
+      lastUniversalReply = document.getElementById('doctorOutput').textContent;
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 5. RECHARGE / MONEY TRANSFER
+    if (lq.includes("recharge") || lq.includes("transfer") || lq.includes("jio") || lq.includes("airtel") || lq.includes("bsnl")) {
+      jumpTo('recharge');
+      const ph = q.match(/\b\d{10}\b/);
+      const amts = q.match(/\b\d{2,5}\b/g);
+      if (ph) document.getElementById('custPhone').value = ph[0];
+      if (amts) {
+        const amt = amts.find(n => n.length <= 5 && (!ph || n !== ph[0]));
+        if (amt) document.getElementById('payAmount').value = amt;
+      }
+      if (lq.includes("transfer")) document.getElementById('payAction').value = "Money Transfer";
+      else document.getElementById('payAction').value = "Mobile Recharge";
+      if (lq.includes("jio")) document.getElementById('simOperator').value = "Jio";
+      else if (lq.includes("airtel")) document.getElementById('simOperator').value = "Airtel";
+      else if (lq.includes("bsnl")) document.getElementById('simOperator').value = "BSNL";
+
+      lastUniversalReply = `📱 AI Prepared Recharge/Transfer Form (Deduction from ${ADMIN_NAME} - ${ADMIN_PHONE}). Verify details and click below to process:`;
+      out.textContent = lastUniversalReply;
+      slot.innerHTML = `<button class="btn btn-green" onclick="processPayment()">✅ Confirm & Deduct Payment Now</button>`;
+      return;
+    }
+
+    // 6. TRAVEL BOOKING
+    if (lq.includes("train") || lq.includes("railway") || lq.includes("flight") || lq.includes("bus") || lq.includes("ticket")) {
+      jumpTo('travel');
+      if (lq.includes("flight")) document.getElementById('travelMode').value = "Flight";
+      else if (lq.includes("bus")) document.getElementById('travelMode').value = "Bus";
+      else document.getElementById('travelMode').value = "Railway";
+
+      const routeMatch = q.match(/from\s+([a-zA-Z\s]+?)\s+to\s+([a-zA-Z\s]+)/i) || q.match(/([a-zA-Z]+)\s+to\s+([a-zA-Z]+)/i);
+      if (routeMatch) {
+        document.getElementById('travelFrom').value = routeMatch[1].trim();
+        document.getElementById('travelTo').value = routeMatch[2].replace(/\d+/g,'').trim();
+      }
+      const fareMatch = q.match(/\b\d{3,5}\b/);
+      if (fareMatch) document.getElementById('travelFare').value = fareMatch[0];
+      lastUniversalReply = `🚆✈️🚌 AI Opened ${document.getElementById('travelMode').value} Booking. Please confirm passenger name, mobile & date, then click Book Ticket.`;
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 7. RATION CARD
+    if (lq.includes("ration")) {
+      jumpTo('ration');
+      const ph = q.match(/\b\d{10}\b/);
+      if (ph) document.getElementById('rationPhone').value = ph[0];
+      lastUniversalReply = "🌾 AI Opened Ration Card Check (OTP Verified). Enter Ration Number & Customer 10-digit mobile to send OTP.";
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 8. AADHAAR CARD
+    if (lq.includes("aadhaar") || lq.includes("aadhar")) {
+      jumpTo('aadhaar');
+      const aa = q.match(/\b\d{12}\b/), ph = q.match(/\b\d{10}\b/);
+      if (aa) document.getElementById('aaNumber').value = aa[0];
+      if (ph) document.getElementById('aaCurrentPhone').value = ph[0];
+      lastUniversalReply = "🪪 AI Opened Aadhaar Update (OTP Verified). Enter 12-digit Aadhaar & 10-digit mobile to send OTP.";
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 9. ELSA ORIGINAL APP
+    if (lq.includes("elsa")) {
+      jumpTo('elsa');
+      lastUniversalReply = "🏠 Opened original Dhriti-Tanvi-Elsa portal (https://dhriti-tanvi-elsa-new.vercel.app/).";
+      out.textContent = lastUniversalReply;
+      return;
+    }
+
+    // 10. SAFE MATH EVALUATION
+    const mathClean = q.replace(/[^0-9+\-*/().\s]/g, '').trim();
+    if (/^[\d\s+\-*/().]+$/.test(mathClean) && /[+\-*/]/.test(mathClean)) {
+      try {
+        const val = Function(`"use strict"; return (${mathClean})`)();
+        if (typeof val === 'number' && !isNaN(val)) {
+          lastUniversalReply = `🧮 AI Math Answer:\n${mathClean} = ${val}`;
+          out.textContent = lastUniversalReply;
+          return;
+        }
+      } catch(e) {}
+    }
+
+    // 11. LIVE GEMINI / CHATGPT AI FOR ANY GENERAL QUESTION IN ANY LANGUAGE
+    const liveAns = await callLiveAI(
+      "You are a super-intelligent multilingual AI assistant (like Gemini & ChatGPT) inside the Dhriti-Tanvi-Elsa Smart Hub. Answer accurately, clearly, and helpfully.",
+      q
+    );
+    if (liveAns) {
+      lastUniversalReply = `🤖 AI Response:\n\n${liveAns}`;
+      out.textContent = lastUniversalReply;
+    } else {
+      lastUniversalReply =
+        `🤖 Built-in AI Router received: "${q}"\n\n` +
+        `• For live Gemini / ChatGPT answers to any general question in all 110+ languages, click "⚙️ Gemini / ChatGPT Key" at the top and paste your API key.\n` +
+        `• Or try commands like: "Play 93.5 FM", "Today's Panchang", "2027 Hindu New Year", "Fever medicine", "Recharge 9876543210 299", "Train Patna to Delhi", "Ration OTP", or "Aadhaar OTP".`;
+      out.textContent = lastUniversalReply;
+      slot.innerHTML = `<button class="btn btn-purple btn-sm" onclick="openAiModal()">⚙️ Connect Gemini / ChatGPT Key Now</button>`;
+    }
+  }
+
+  function voiceUniversalAI() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return alert("Please use Chrome or Edge for Voice Input.");
+    const rec = new SR();
+    rec.lang = getSpeechLocale();
+    document.getElementById('universalAiOutput').textContent = `🎤 Listening (${rec.lang})... Speak your command or question now.`;
+    rec.onresult = (e) => {
+      document.getElementById('universalAiInput').value = e.results[0][0].transcript;
+      runUniversalAI().then(() => speakUniversalReply());
+    };
+    rec.start();
+  }
+
+  function speakUniversalReply() {
+    if (!lastUniversalReply) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lastUniversalReply.replace(/[🤖📻📅🎊🩺📱🚆✈️🚌🌾🪪🏠🧮✅⚠]/g, ''));
+      u.lang = getSpeechLocale();
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  // =========================================================================
+  // COMMON HELPERS & NAVIGATION
+  // =========================================================================
+  function isPhone(val) { return /^\d{10}$/.test(val.trim()); }
+  function isAadhaar(val) { return /^\d{12}$/.test(val.trim()); }
+  function maskAadhaar(num) { return "XXXX-XXXX-" + num.slice(-4); }
+  function genOTP() { return Math.floor(100000 + Math.random() * 900000).toString(); }
+
+  function showToast(msg) {
+    const t = document.getElementById('toastBanner');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.display = 'none'; }, 6500);
+  }
+
+  function logSMS(customerPhone, msg, includeAdmin = true) {
+    const log = document.getElementById('smsLog');
+    if (log.children[0]?.textContent.startsWith("Ready:")) log.innerHTML = "";
+    const div = document.createElement('div');
+    div.className = 'sms-item';
+    div.innerHTML = `<strong>[${new Date().toLocaleString()}]</strong><br/>
+      📱 <b>To Customer (${customerPhone}):</b> ${msg}` +
+      (includeAdmin ? `<br/>📱 <b>To ${ADMIN_NAME} (${ADMIN_PHONE}):</b> ${msg}` : '');
+    log.prepend(div);
+    showToast(`📩 SMS to ${customerPhone}: ${msg}`);
+  }
+
+  function downloadText(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  }
+
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel:not(.keep-visible)').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function jumpTo(id) {
+    const map = { elsa:0, panchang:1, astrology:2, fm:3, doctor:4, recharge:5, travel:6, ration:7, aadhaar:8, allhub:9 };
+    showPanel(id, document.querySelectorAll('.nav-btn')[map[id]]);
+  }
+
+  function resetWallet() {
+    wallet = 25000.00;
+    document.getElementById('walletBalance').textContent = wallet.toFixed(2);
+    showToast("Wallet balance reset to ₹25,000.00");
+  }
+
+  // =========================================================================
+  // ASTRONOMICAL & THAKUR PRASAD PANCHANG ENGINE
+  // =========================================================================
+  const RASHIS = [
+    { name:"Mesha (Aries)", lord:"Mars (Mangal)", elem:"Fire", ratna:"Red Coral (Moonga)", color:"Red / Saffron", day:"Tuesday", mantra:"Om Ang Angarkaya Namah" },
+    { name:"Vrishabha (Taurus)", lord:"Venus (Shukra)", elem:"Earth", ratna:"Diamond / Opal", color:"White / Cream", day:"Friday", mantra:"Om Shum Shukraya Namah" },
+    { name:"Mithuna (Gemini)", lord:"Mercury (Budh)", elem:"Air", ratna:"Emerald (Panna)", color:"Green", day:"Wednesday", mantra:"Om Bum Budhaya Namah" },
+    { name:"Karka (Cancer)", lord:"Moon (Chandra)", elem:"Water", ratna:"Pearl (Moti)", color:"White / Silver", day:"Monday", mantra:"Om Som Somaya Namah" },
+    { name:"Simha (Leo)", lord:"Sun (Surya)", elem:"Fire", ratna:"Ruby (Manik)", color:"Gold / Orange", day:"Sunday", mantra:"Om Ghrini Suryaya Namah" },
+    { name:"Kanya (Virgo)", lord:"Mercury (Budh)", elem:"Earth", ratna:"Emerald (Panna)", color:"Light Green", day:"Wednesday", mantra:"Om Bum Budhaya Namah" },
+    { name:"Tula (Libra)", lord:"Venus (Shukra)", elem:"Air", ratna:"Diamond / Opal", color:"White / Sky Blue", day:"Friday", mantra:"Om Shum Shukraya Namah" },
+    { name:"Vrishchika (Scorpio)", lord:"Mars (Mangal)", elem:"Water", ratna:"Red Coral (Moonga)", color:"Maroon / Red", day:"Tuesday", mantra:"Om Kram Krim Kraum Sah Bhaumaya Namah" },
+    { name:"Dhanu (Sagittarius)", lord:"Jupiter (Guru)", elem:"Fire", ratna:"Yellow Sapphire (Pukhraj)", color:"Yellow", day:"Thursday", mantra:"Om Brim Brihaspataye Namah" },
+    { name:"Makara (Capricorn)", lord:"Saturn (Shani)", elem:"Earth", ratna:"Blue Sapphire / Amethyst", color:"Dark Blue / Black", day:"Saturday", mantra:"Om Sham Shanicharaya Namah" },
+    { name:"Kumbha (Aquarius)", lord:"Saturn (Shani)", elem:"Air", ratna:"Blue Sapphire / Amethyst", color:"Blue / Violet", day:"Saturday", mantra:"Om Sham Shanicharaya Namah" },
+    { name:"Meena (Pisces)", lord:"Jupiter (Guru)", elem:"Water", ratna:"Yellow Sapphire (Pukhraj)", color:"Yellow / Cream", day:"Thursday", mantra:"Om Gram Grim Graum Sah Gurave Namah" }
+  ];
+  const NAKSHATRAS = [
+    "Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha",
+    "Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha",
+    "Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"
+  ];
+  const PADA_LETTERS = [
+    ["Chu","Che","Cho","La"], ["Li","Lu","Le","Lo"], ["A","I","U","E"], ["O","Va","Vi","Vu"],
+    ["Ve","Vo","Ka","Ki"], ["Ku","Gha","Nga","Chha"], ["Ke","Ko","Ha","Hi"], ["Hu","He","Ho","Da"],
+    ["Di","Du","De","Do"], ["Ma","Mi","Mu","Me"], ["Mo","Ta","Ti","Tu"], ["Te","To","Pa","Pi"],
+    ["Pu","Sha","Na","Tha"], ["Pe","Po","Ra","Ri"], ["Ru","Re","Ro","Ta"], ["Ti","Tu","Te","To"],
+    ["Na","Ni","Nu","Ne"], ["No","Ya","Yi","Yu"], ["Ye","Yo","Bha","Bhi"], ["Bhu","Dha","Pha","Dha"],
+    ["Bhe","Bho","Ja","Ji"], ["Khi","Khu","Khe","Kho"], ["Ga","Gi","Gu","Ge"], ["Go","Sa","Si","Su"],
+    ["Se","So","Da","Di"], ["Du","Tha","Jha","Na"], ["De","Do","Cha","Chi"]
+  ];
+  const TITHIS = [
+    "Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami",
+    "Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima",
+    "Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami",
+    "Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Amavasya"
+  ];
+  const YOGAS = [
+    "Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarma","Dhriti","Shula",
+    "Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyan",
+    "Parigha","Shiva","Siddha","Sadhya","Shubha","Shukla","Brahma","Indra","Vaidhriti"
+  ];
+  const KARANAS_MOV = ["Bava","Balava","Kaulava","Taitila","Garaja","Vanija","Vishti (Bhadra)"];
+  const HINDU_MONTHS = ["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashwin","Kartika","Margashirsha","Pausha","Magha","Phalguna"];
+  const SAMVATSARS = [
+    "Prabhava","Vibhava","Shukla","Pramodoota","Prajothpatti","Angirasa","Srimukha","Bhava","Yuva","Dhata",
+    "Ishvara","Bahudhanya","Pramathi","Vikrama","Vrisha","Chitrabhanu","Svabhanu","Tarana","Parthiva","Vyaya",
+    "Sarvajit","Sarvadhari","Virodhi","Vikruti","Khara","Nandana","Vijaya","Jaya","Manmatha","Durmukhi",
+    "Hevilambi","Vilambi","Vikari","Sharvari","Plava","Shubhakrit","Shobhakrit","Krodhi","Vishvavasu","Parabhava",
+    "Plavanga","Kilaka","Saumya","Sadharana","Virodhikrit","Paridhavi","Pramadi","Ananda","Rakshasa","Nala",
+    "Pingala","Kalayukta","Siddharthi","Raudra","Durmati","Dundubhi","Rudhirodgari","Raktakshi","Krodhana","Akshaya"
+  ];
+  const DASHA_LORDS = ["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+  const DASHA_YEARS = [7, 20, 6, 10, 7, 18, 16, 19, 17];
+  const NAK_GANA = [0,1,2,1,0,1,0,0,2, 2,1,1,0,2,0,2,0,2, 2,1,1,0,2,2,1,1,0];
+  const NAK_NADI = [0,1,2,2,1,0,0,1,2, 0,1,2,2,1,0,0,1,2, 0,1,2,2,1,0,0,1,2];
+  const NAK_YONI = [0,1,2,3,3,4,5,2,5, 6,6,7,8,9,8,9,10,10, 4,11,12,11,13,0,13,7,1];
+  const RAHU_KAAL = ["04:30 PM – 06:00 PM","07:30 AM – 09:00 AM","03:00 PM – 04:30 PM","12:00 PM – 01:30 PM","01:30 PM – 03:00 PM","10:30 AM – 12:00 PM","09:00 AM – 10:30 AM"];
+  const YAMAGANDA = ["12:00 PM – 01:30 PM","10:30 AM – 12:00 PM","09:00 AM – 10:30 AM","07:30 AM – 09:00 AM","06:00 AM – 07:30 AM","03:00 PM – 04:30 PM","01:30 PM – 03:00 PM"];
+  const GULIKA = ["03:00 PM – 04:30 PM","01:30 PM – 03:00 PM","12:00 PM – 01:30 PM","10:30 AM – 12:00 PM","09:00 AM – 10:30 AM","07:30 AM – 09:00 AM","06:00 AM – 07:30 AM"];
+  const DISHA_SHOOL = [
+    "West (Remedy: Eat Daliya/Ghee)", "East (Remedy: Mirror)", "North (Remedy: Jaggery)",
+    "North (Remedy: Coriander/Til)", "South (Remedy: Curd/Jeera)", "West (Remedy: Curd)", "East (Remedy: Ginger/Urad)"
+  ];
+  const CHOGHADIYA_DAY = [
+    ["Udveg","Chal","Labh","Amrit","Kaal","Shubh","Rog","Udveg"],
+    ["Amrit","Kaal","Shubh","Rog","Udveg","Chal","Labh","Amrit"],
+    ["Rog","Udveg","Chal","Labh","Amrit","Kaal","Shubh","Rog"],
+    ["Labh","Amrit","Kaal","Shubh","Rog","Udveg","Chal","Labh"],
+    ["Shubh","Rog","Udveg","Chal","Labh","Amrit","Kaal","Shubh"],
+    ["Chal","Labh","Amrit","Kaal","Shubh","Rog","Udveg","Chal"],
+    ["Kaal","Shubh","Rog","Udveg","Chal","Labh","Amrit","Kaal"]
+  ];
+  const HORA_SEQ = ["Sun","Venus","Mercury","Moon","Saturn","Jupiter","Mars"];
+  const DAY_START_HORA = [0, 3, 6, 2, 5, 1, 4];
+
+  function norm360(deg) { return ((deg % 360) + 360) % 360; }
+  function rad(deg) { return deg * Math.PI / 180; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function fmtTimeHr(hrFloat) {
+    let totalMins = ((Math.round(hrFloat * 60) % 1440) + 1440) % 1440;
+    let h = Math.floor(totalMins / 60), m = totalMins % 60;
+    const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${ap}`;
+  }
+
+  function computeVedic(dateStr, timeStr = "06:00", lat = 25.3176, lon = 82.9739) {
+    const [Y, M, D] = dateStr.split('-').map(Number);
+    const [hh, mm] = (timeStr || "06:00").split(':').map(Number);
+    const utcMs = Date.UTC(Y, M - 1, D, hh, mm) - (5.5 * 3600 * 1000);
+    const jd = utcMs / 86400000 + 2440587.5;
+    const d = jd - 2451545.0, T = d / 36525.0;
+    const ayanamsha = 23.853056 + 1.39697 * T;
+
+    const gSun = rad(norm360(357.529 + 0.98560028 * d));
+    const sunTrop = norm360(norm360(280.459 + 0.98564736 * d) + 1.915 * Math.sin(gSun) + 0.020 * Math.sin(2 * gSun));
+
+    const L0 = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T;
+    const Dm = rad(norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T));
+    const Ms = rad(norm360(357.5291092 + 35999.0502909 * T));
+    const Mp = rad(norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T));
+    const F  = rad(norm360(93.2720950  + 483202.0175233 * T - 0.0036539 * T * T));
+    const dL = 6.288774*Math.sin(Mp) + 1.274027*Math.sin(2*Dm-Mp) + 0.658314*Math.sin(2*Dm) + 0.213618*Math.sin(2*Mp) - 0.185116*Math.sin(Ms) - 0.114332*Math.sin(2*F) + 0.058793*Math.sin(2*Dm-2*Mp) + 0.057066*Math.sin(2*Dm-Ms-Mp) + 0.053322*Math.sin(2*Dm+Mp) + 0.045758*Math.sin(2*Dm-Ms) - 0.040923*Math.sin(Ms-Mp) - 0.034720*Math.sin(Dm) - 0.030383*Math.sin(Ms+Mp);
+    const moonTrop = norm360(L0 + dL);
+
+    const sunSid = norm360(sunTrop - ayanamsha), moonSid = norm360(moonTrop - ayanamsha);
+    const gmst = norm360(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T);
+    const lst = rad(norm360(gmst + lon)), eps = rad(23.4392911 - 0.0130042 * T), latR = rad(lat);
+    const ascSid = norm360(norm360(deg(Math.atan2(Math.cos(lst), -Math.sin(lst)*Math.cos(eps) - Math.tan(latR)*Math.sin(eps)))) - ayanamsha);
+
+    const decl = Math.asin(Math.sin(eps) * Math.sin(rad(sunTrop)));
+    const cosH0 = Math.max(-0.99, Math.min(0.99, -Math.tan(latR) * Math.tan(decl)));
+    const halfDayHr = deg(Math.acos(cosH0)) / 15;
+    const eotMin = 4 * deg(0.000075 + 0.001868*Math.cos(gSun) - 0.032077*Math.sin(gSun) - 0.014615*Math.cos(2*gSun) - 0.040849*Math.sin(2*gSun));
+    const solarNoonIST = 12 + (82.5 - lon) / 15 - eotMin / 60;
+    const sunriseHr = solarNoonIST - halfDayHr, sunsetHr = solarNoonIST + halfDayHr;
+
+    const rashiIdx = Math.floor(moonSid / 30), sunRashiIdx = Math.floor(sunSid / 30), lagnaIdx = Math.floor(ascSid / 30);
+    const nakSpan = 360 / 27, nakIdx = Math.floor(moonSid / nakSpan), nakRem = moonSid % nakSpan;
+    const pada = Math.floor(nakRem / (nakSpan / 4)) + 1, dashaIdx = nakIdx % 9;
+    const dashaRemYrs = ((1 - nakRem / nakSpan) * DASHA_YEARS[dashaIdx]).toFixed(1);
+
+    const diff = norm360(moonTrop - sunTrop), tithiIdx = Math.floor(diff / 12);
+    const paksha = tithiIdx < 15 ? "Shukla Paksha" : "Krishna Paksha";
+    const yogaIdx = Math.floor(norm360(sunSid + moonSid) / nakSpan);
+    const karNum = Math.floor(diff / 6);
+    const karana = karNum===0 ? "Kimstughna" : karNum===57 ? "Shakuni" : karNum===58 ? "Chatushpada" : karNum===59 ? "Naga" : KARANAS_MOV[(karNum-1)%7];
+
+    const approxAmavSunSid = norm360(sunSid - (diff / 12.19) * 0.9856);
+    const amantaMasaIdx = (Math.floor(approxAmavSunSid / 30) + 1) % 12;
+    const tpMasaIdx = tithiIdx >= 15 ? (amantaMasaIdx + 1) % 12 : amantaMasaIdx;
+
+    let vikramSamvat = Y + 57;
+    if (M < 3 || (M === 3 && tpMasaIdx === 11) || (M === 4 && tpMasaIdx === 11)) vikramSamvat = Y + 56;
+    const shakaSamvat = vikramSamvat - 135;
+    const samvatsar = SAMVATSARS[((vikramSamvat - 4) % 60 + 60) % 60];
+    const dayIdx = new Date(Y, M - 1, D).getDay();
+    const weekday = ["Sunday (Ravivaar)","Monday (Somavaar)","Tuesday (Mangalvaar)","Wednesday (Budhvaar)","Thursday (Guruvaar)","Friday (Shukravaar)","Saturday (Shanivaar)"][dayIdx];
+
+    const isPanchak = moonSid >= 293.3333;
+    const panchakType = ["Rog Panchak (Health caution)","Raj Panchak (Favorable)","Agni Panchak (Fire/machinery caution)","Normal Panchak","Mrityu/Chor Panchak (Avoid auspicious work)"][dayIdx % 5];
+    const isGandmool = [0, 8, 9, 17, 18, 26].includes(nakIdx);
+    const isBhadra = karana.includes("Vishti");
+
+    let fest = "";
+    if (tithiIdx === 10 || tithiIdx === 25) fest = "Ekadashi";
+    else if (tithiIdx === 12 || tithiIdx === 27) fest = "Pradosh";
+    else if (tithiIdx === 14) fest = "Purnima";
+    else if (tithiIdx === 29) fest = "Amavasya";
+    else if (tithiIdx === 28) fest = "Masik Shivratri";
+    if (tpMasaIdx === 0 && tithiIdx === 0) fest = "Hindu Nav Varsh!";
+    if (tpMasaIdx === 0 && tithiIdx === 8) fest = "Ram Navami";
+    if (tpMasaIdx === 4 && tithiIdx === 14) fest = "Raksha Bandhan";
+    if (tpMasaIdx === 5 && tithiIdx === 22) fest = "Janmashtami";
+    if (tpMasaIdx === 6 && tithiIdx === 9) fest = "Dussehra";
+    if (tpMasaIdx === 7 && tithiIdx === 29) fest = "Diwali";
+    if (tpMasaIdx === 11 && tithiIdx === 14) fest = "Holi / Holika";
+    if (M === 1 && (D === 14 || D === 15)) fest = "Makar Sankranti";
+    if (M === 1 && D === 1) fest = "English New Year";
+
+    return {
+      rashiIdx, sunRashiIdx, lagnaIdx, nakIdx, pada, letter: PADA_LETTERS[nakIdx][pada-1],
+      dashaLord: DASHA_LORDS[dashaIdx], dashaRemYrs,
+      gana: ["Deva","Manushya","Rakshasa"][NAK_GANA[nakIdx]], nadi: ["Adi","Madhya","Antya"][NAK_NADI[nakIdx]],
+      tithi: TITHIS[tithiIdx], tithiIdx, paksha, yoga: YOGAS[yogaIdx], karana,
+      tpMasa: HINDU_MONTHS[tpMasaIdx], tpMasaIdx, vikramSamvat, shakaSamvat, samvatsar,
+      dayIdx, weekday, sunriseHr, sunsetHr, isPanchak, panchakType, isGandmool, isBhadra, fest,
+      moonDeg: moonSid.toFixed(2), currHr: hh + mm / 60
+    };
+  }
+
+  let selectedTPDate = new Date().toISOString().split('T')[0], lastTPRep = "";
+
+  function renderTPCalendar() {
+    const year = parseInt(document.getElementById('tpYear').value) || 2026;
+    const month = parseInt(document.getElementById('tpMonth').value);
+    const grid = document.getElementById('tpCalGrid');
+    grid.innerHTML = "";
+    const firstDay = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate();
+    const [lat, lon] = document.getElementById('tpCity').value.split(',').map(Number);
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    for (let i = 0; i < firstDay; i++) { const e = document.createElement('div'); e.className = 'cal-cell empty'; grid.appendChild(e); }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const v = computeVedic(dStr, "06:00", lat, lon);
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (dStr === selectedTPDate ? ' selected' : '') + (dStr === todayStr ? ' today' : '');
+      cell.onclick = () => { selectedTPDate = dStr; renderTPCalendar(); showTPDetails(dStr); };
+      cell.innerHTML = `<div class="cal-day-num">${d}</div><div class="cal-tithi">${v.paksha[0]}. ${v.tithi.slice(0,8)}</div>` +
+        (v.fest ? `<div class="cal-fest">✦ ${v.fest}</div>` : `<div class="cal-tithi">${NAKSHATRAS[v.nakIdx].slice(0,9)}</div>`);
+      grid.appendChild(cell);
+    }
+    showTPDetails(selectedTPDate);
+  }
+
+  function refreshSelectedTPDay() { showTPDetails(selectedTPDate); }
+  function jumpToTodayTP() {
+    const now = new Date();
+    document.getElementById('tpYear').value = now.getFullYear();
+    document.getElementById('tpMonth').value = now.getMonth();
+    document.getElementById('tpTime').value = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    selectedTPDate = now.toISOString().split('T')[0];
+    renderTPCalendar();
+  }
+
+  function showTPDetails(dateStr) {
+    const timeStr = document.getElementById('tpTime').value || "12:00";
+    const [lat, lon] = document.getElementById('tpCity').value.split(',').map(Number);
+    const v = computeVedic(dateStr, timeStr, lat, lon);
+    const dayLen = (v.sunsetHr - v.sunriseHr) / 8, nightLen = (24 - (v.sunsetHr - v.sunriseHr)) / 8;
+    let chogNow = "", hr = v.currHr;
+    if (hr >= v.sunriseHr && hr < v.sunsetHr) {
+      const idx = Math.min(7, Math.floor((hr - v.sunriseHr) / dayLen));
+      chogNow = `Day: ${CHOGHADIYA_DAY[v.dayIdx][idx]} (${fmtTimeHr(v.sunriseHr+idx*dayLen)}–${fmtTimeHr(v.sunriseHr+(idx+1)*dayLen)})`;
+    } else {
+      const idx = Math.min(7, Math.floor((hr >= v.sunsetHr ? hr - v.sunsetHr : hr + 24 - v.sunsetHr) / nightLen));
+      chogNow = `Night: ${CHOGHADIYA_DAY[(v.dayIdx + 4) % 7][idx]} Choghadiya`;
+    }
+    const hrsSince = hr >= v.sunriseHr ? hr - v.sunriseHr : hr + 24 - v.sunriseHr;
+    const horaNow = `${HORA_SEQ[(DAY_START_HORA[v.dayIdx] + Math.floor(hrsSince)) % 7]} Hora (at ${timeStr})`;
+
+    const pOv = document.getElementById('tpPersonRashi').value;
+    const pRashi = pOv !== "" ? Number(pOv) : (lastKundliData ? lastKundliData.rashiIdx : null);
+    let personalTxt = "Select a Rashi above (or generate Kundli) to check Personal Chandra Bal.";
+    if (pRashi !== null) {
+      const diff = ((v.rashiIdx - pRashi + 12) % 12) + 1;
+      personalTxt = `For ${RASHIS[pRashi].name}: Moon in ${diff}th House ➔ ` +
+        ([1,3,6,7,10,11].includes(diff) ? `SHUBH CHANDRA BAL ✅` : diff===8 ? `ASHTAMA CHANDRA ⚠ (Caution)` : `MADHYAM CHANDRA`);
+    }
+
+    lastTPRep =
+      `📜 THAKUR PRASAD PANCHANG — ${dateStr} (${timeStr} IST)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `Vikram Samvat: ${v.vikramSamvat} (${v.samvatsar}) | Shaka: ${v.shakaSamvat}\n` +
+      `Hindu Maas: ${v.tpMasa} | ${v.paksha} ${v.tithi} | ${v.weekday}\n` +
+      `Nakshatra: ${NAKSHATRAS[v.nakIdx]} (Pada ${v.pada}) | Chandra Rashi: ${RASHIS[v.rashiIdx].name}\n` +
+      `Yoga: ${v.yoga} | Karana: ${v.karana}\n` +
+      `Suryodaya: ${fmtTimeHr(v.sunriseHr)} | Suryast: ${fmtTimeHr(v.sunsetHr)}` +
+      (v.fest ? `\n🎊 Vrat/Tyohar: ${v.fest}` : ``) +
+      `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `⛔ DOSH & ASHUBH KAAL:\n` +
+      `• Rahu Kaal: ${RAHU_KAAL[v.dayIdx]} | Yamaganda: ${YAMAGANDA[v.dayIdx]} | Gulika: ${GULIKA[v.dayIdx]}\n` +
+      `• Disha Shool: ${DISHA_SHOOL[v.dayIdx]}\n` +
+      `• Bhadra (Vishti): ${v.isBhadra ? "⚠ ACTIVE NOW" : "None ✅"} | Panchak: ${v.isPanchak ? "⚠ " + v.panchakType : "None ✅"} | Gandmool: ${v.isGandmool ? "⚠ ACTIVE" : "None ✅"}\n` +
+      `✨ MUHURAT: Choghadiya: ${chogNow} | Hora: ${horaNow}\n` +
+      `• Abhijit: ~${fmtTimeHr(v.sunriseHr+5.6)}–${fmtTimeHr(v.sunriseHr+6.4)} | Brahma: ~${fmtTimeHr(v.sunriseHr-1.6)}–${fmtTimeHr(v.sunriseHr-0.8)}\n` +
+      `👤 PERSONAL: ${personalTxt}`;
+    document.getElementById('tpOutput').textContent = lastTPRep;
+  }
+
+  function showNewYearInfo() {
+    const Y = parseInt(document.getElementById('tpYear').value) || 2026;
+    let hinduNY = "Not found";
+    for (let m = 3; m <= 4; m++) {
+      for (let d = 1; d <= new Date(Y, m, 0).getDate(); d++) {
+        const ds = `${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const v = computeVedic(ds, "06:00");
+        if (v.sunRashiIdx === 11 && v.tithiIdx === 0) { hinduNY = `${ds} (${v.weekday}) — Vikram Samvat ${Y+57} (${v.samvatsar})`; break; }
+      }
+      if (hinduNY !== "Not found") break;
+    }
+    const engNY = computeVedic(`${Y}-01-01`, "06:00");
+    document.getElementById('tpOutput').textContent =
+      `🎊 NEW YEAR PANCHANG (${Y})\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `• English New Year (${Y}-01-01): ${engNY.weekday} (${engNY.tpMasa} ${engNY.paksha} ${engNY.tithi})\n` +
+      `• Hindu Nav Varsh (Chaitra Shukla Pratipada): ${hinduNY}`;
+  }
+  function downloadTPPanchang() { downloadText(`ThakurPrasad_${selectedTPDate}.txt`, lastTPRep); }
+
+  // =========================================================================
+  // KUNDLI, MILAN & ASK PANDITJI
+  // =========================================================================
+  let lastKundliData = null, lastKundliReport = "", lastPanditReply = "";
+  function showAstroTab(tabId, btn) {
+    document.querySelectorAll('.astro-sub').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function calculateKundli() {
+    const name = document.getElementById('astName').value.trim() || "Jaatak";
+    const dob = document.getElementById('astDob').value, tob = document.getElementById('astTob').value || "12:00";
+    const [lat, lon] = document.getElementById('astCity').value.split(',').map(Number);
+    if (!dob) return alert("Enter Date of Birth.");
+    const v = computeVedic(dob, tob, lat, lon); lastKundliData = v; const r = RASHIS[v.rashiIdx];
+    lastKundliReport =
+      `🪐 VEDIC JANAM KUNDLI — ${name}\nBirth: ${dob} ${tob} IST (${v.weekday})\nLagna: ${RASHIS[v.lagnaIdx].name} | Chandra Rashi: ${r.name} | Surya Rashi: ${RASHIS[v.sunRashiIdx].name}\n` +
+      `Nakshatra: ${NAKSHATRAS[v.nakIdx]} (Pada ${v.pada}) | Syllable: "${v.letter}" | Tithi: ${v.tpMasa} ${v.paksha} ${v.tithi}\n` +
+      `Gana: ${v.gana} | Nadi: ${v.nadi} | Dasha: ${v.dashaLord} (~${v.dashaRemYrs} yrs)\n💎 Ratna: ${r.ratna} | 🎨 ${r.color} | 🙏 "${r.mantra}"`;
+    document.getElementById('kundliOutput').textContent = lastKundliReport;
+    document.getElementById('kundliDownloadBtn').classList.remove('hidden');
+    refreshSelectedTPDay();
+  }
+  function downloadKundli() { downloadText(`Kundli_${Date.now()}.txt`, lastKundliReport); }
+
+  function calculateGunMilan() {
+    const bName = document.getElementById('boyName').value.trim() || "Boy", gName = document.getElementById('girlName').value.trim() || "Girl";
+    const bDob = document.getElementById('boyDob').value, gDob = document.getElementById('girlDob').value;
+    if (!bDob || !gDob) return alert("Enter both DOBs.");
+    const B = computeVedic(bDob, document.getElementById('boyTob').value || "12:00");
+    const G = computeVedic(gDob, document.getElementById('girlTob').value || "12:00");
+    const VARNA = [1,2,3,0,1,2,3,0,1,2,3,0], varnaPt = VARNA[B.rashiIdx] >= VARNA[G.rashiIdx] ? 1 : 0;
+    const VASHYA = [0,0,1,2,3,1,1,4,1,2,1,2], vashyaPt = VASHYA[B.rashiIdx] === VASHYA[G.rashiIdx] ? 2 : 1;
+    const badT = new Set([2,4,6]), t1=((G.nakIdx-B.nakIdx+27)%27)%9, t2=((B.nakIdx-G.nakIdx+27)%27)%9;
+    const taraPt = (!badT.has(t1)&&!badT.has(t2))?3:(!badT.has(t1)||!badT.has(t2))?1.5:0;
+    const yoniPt = NAK_YONI[B.nakIdx]===NAK_YONI[G.nakIdx]?4:Math.abs(NAK_YONI[B.nakIdx]-NAK_YONI[G.nakIdx])<=4?2:1;
+    const LGRP=[0,1,2,3,4,2,1,0,5,6,6,5], maitriPt = LGRP[B.rashiIdx]===LGRP[G.rashiIdx]?5:Math.abs(LGRP[B.rashiIdx]-LGRP[G.rashiIdx])<=2?4:2;
+    const gB=NAK_GANA[B.nakIdx], gG=NAK_GANA[G.nakIdx], ganaPt = gB===gG?6:((gB===0&&gG===1)||(gB===1&&gG===0))?5:((gB===0&&gG===2)||(gB===2&&gG===0))?1:0;
+    const diffR = ((G.rashiIdx-B.rashiIdx+12)%12)+1, bhakootPt = [2,5,6,8,9,12].includes(diffR)?0:7;
+    const nadiPt = NAK_NADI[B.nakIdx]!==NAK_NADI[G.nakIdx]?8:0;
+    const total = varnaPt+vashyaPt+taraPt+yoniPt+maitriPt+ganaPt+bhakootPt+nadiPt;
+    document.getElementById('milanOutput').textContent =
+      `💑 KUNDLI MILAN: ${total} / 36 Gunas\n${bName}: ${RASHIS[B.rashiIdx].name} (${NAKSHATRAS[B.nakIdx]})\n${gName}: ${RASHIS[G.rashiIdx].name} (${NAKSHATRAS[G.nakIdx]})\n` +
+      `Varna:${varnaPt} Vashya:${vashyaPt} Tara:${taraPt} Yoni:${yoniPt} Maitri:${maitriPt} Gana:${ganaPt} Bhakoot:${bhakootPt} Nadi:${nadiPt}\n` +
+      `Verdict: ${total>=24?"Uttam Match ✅":total>=18?"Acceptable Match 👍":"Low Score (Upay Advised ⚠)"}`;
+  }
+
+  async function askPanditji(autoSpeak) {
+    const topic = document.getElementById('panditTopic').value, ov = document.getElementById('panditRashiOverride').value;
+    const q = document.getElementById('panditQuestion').value.trim();
+    const r = RASHIS[ov !== "" ? Number(ov) : (lastKundliData ? lastKundliData.rashiIdx : 0)];
+    document.getElementById('panditReplyOutput').textContent = "🙏 Panditji is consulting the stars...";
+    const aiReply = await callLiveAI(`You are Panditji, a Vedic Astrologer & Thakur Prasad Panchang scholar. User Rashi: ${r.name}, Topic: ${topic}.`, q || topic);
+    if (aiReply) lastPanditReply = `🙏 Namaste Yajman!\n\n${aiReply}`;
+    else lastPanditReply = `🙏 Namaste Yajman! (${r.name})\nTopic: ${topic}\nGuidance: Begin important work on ${r.day} outside Rahu Kaal.\n💎 Ratna: ${r.ratna} | 🙏 Mantra: "${r.mantra}" | 🎨 Color: ${r.color}`;
+    document.getElementById('panditReplyOutput').textContent = lastPanditReply;
+    if (autoSpeak) speakPanditReply();
+  }
+  function voiceAskPanditji() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return alert("Use Chrome/Edge.");
+    const rec = new SR(); rec.lang = getSpeechLocale();
+    rec.onresult = e => { document.getElementById('panditQuestion').value = e.results[0][0].transcript; askPanditji(true); };
+    rec.start();
+  }
+  function speakPanditReply() {
+    if (!lastPanditReply) askPanditji(false);
+    if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(lastPanditReply.replace(/[🙏🪐💎🎨✨]/g,'')); u.lang = getSpeechLocale(); window.speechSynthesis.speak(u); }
+  }
+
+  // =========================================================================
+  // FM RADIO
+  // =========================================================================
+  let currentChannel = { freq: "92.7", name: "BIG FM 92.7" };
+  const locationStations = {
+    "All India": { "91.1":"Radio City 91.1", "92.7":"BIG FM 92.7", "93.5":"Red FM 93.5", "100.8":"AIR FM Gold 100.8", "104.8":"Ishq FM 104.8" },
+    "Delhi NCR": { "91.1":"Radio City Delhi", "92.7":"BIG FM Delhi", "93.5":"Red FM Delhi", "100.8":"AIR Gold Delhi", "104.8":"Ishq 104.8 Delhi" },
+    "Mumbai":    { "91.1":"Radio City Mumbai", "92.7":"BIG FM Mumbai", "93.5":"Red FM Mumbai", "100.8":"AIR Gold Mumbai", "104.8":"Love 104.8 Mumbai" },
+    "Patna":     { "91.1":"Radio City Patna", "92.7":"BIG FM Patna", "93.5":"Red FM Patna", "100.8":"AIR Patna FM", "104.8":"FM 104.8 Patna" },
+    "Lucknow":   { "91.1":"Radio City Lucknow", "92.7":"BIG FM Lucknow", "93.5":"Red FM Lucknow", "100.8":"AIR Lucknow", "104.8":"Ishq 104.8 Lucknow" },
+    "Kolkata":   { "91.1":"Radio City Kolkata", "92.7":"BIG FM Kolkata", "93.5":"Red FM Kolkata", "100.8":"AIR Gold Kolkata", "104.8":"Love 104.8 Kolkata" },
+    "Bengaluru": { "91.1":"Radio City BLR", "92.7":"BIG FM BLR", "93.5":"Red FM BLR", "100.8":"AIR Rainbow BLR", "104.8":"Fever 104.8 BLR" },
+    "Chennai":   { "91.1":"Radio City Chennai", "92.7":"BIG FM Chennai", "93.5":"Suryan 93.5", "100.8":"AIR Gold Chennai", "104.8":"FM 104.8 Chennai" }
+  };
+  const audioEl = document.getElementById('fmAudio');
+  let audioCtx = null, osc = null, gainNode = null, mediaRecorder = null, chunks = [], isMuted = false, isRecording = false, fmSec = 0, fmTimerInt = null;
+
+  function setFMStatus(msg) {
+    const loc = document.getElementById('fmLocation').value;
+    document.getElementById('fmStatus').textContent = `Channel: ${currentChannel.freq} FM — ${currentChannel.name} (${loc}) | ${String(Math.floor(fmSec/60)).padStart(2,'0')}:${String(fmSec%60).padStart(2,'0')}\n${msg}`;
+  }
+  function updateLocationChannels() { currentChannel.name = locationStations[document.getElementById('fmLocation').value][currentChannel.freq]; setFMStatus("Location updated."); }
+  function selectFM(freq) { currentChannel = { freq, name: locationStations[document.getElementById('fmLocation').value][freq] }; fmSec=0; fmStart(); }
+  function ensureSynth() { if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); gainNode = audioCtx.createGain(); gainNode.gain.value = isMuted ? 0 : 0.04; gainNode.connect(audioCtx.destination); } }
+  function startTimer(msg) { clearInterval(fmTimerInt); fmTimerInt = setInterval(() => { fmSec++; setFMStatus(msg); }, 1000); }
+  function fmStart() {
+    document.querySelectorAll('.freq-btn').forEach(b => b.classList.toggle('playing', b.dataset.freq === currentChannel.freq));
+    const url = document.getElementById('customStreamUrl').value.trim();
+    if (url) {
+      if(osc){try{osc.stop();}catch(e){} osc=null;}
+      audioEl.src = url; audioEl.muted = isMuted;
+      audioEl.play().then(() => { setFMStatus("▶ Playing live stream..."); startTimer("▶ Playing live stream..."); }).catch(() => setFMStatus("❌ Stream blocked/invalid."));
+    } else {
+      ensureSynth(); if(audioCtx.state==='suspended') audioCtx.resume();
+      if(osc){try{osc.stop();}catch(e){}}
+      osc=audioCtx.createOscillator(); osc.frequency.value=210+(parseFloat(currentChannel.freq)-90)*14; osc.connect(gainNode); osc.start();
+      setFMStatus("▶ Playing FM test tone."); startTimer("▶ Playing FM test tone...");
+    }
+  }
+  function fmPlay() { const u=document.getElementById('customStreamUrl').value.trim(); if(u&&audioEl.src){audioEl.play();startTimer("▶ Playing...");} else fmStart(); }
+  function fmPause() { clearInterval(fmTimerInt); if(audioEl.src)audioEl.pause(); if(audioCtx&&audioCtx.state==='running')audioCtx.suspend(); setFMStatus("⏸ Paused."); }
+  function fmStop() { clearInterval(fmTimerInt); fmSec=0; if(audioEl.src){audioEl.pause();audioEl.currentTime=0;} if(osc){try{osc.stop();}catch(e){} osc=null;} document.querySelectorAll('.freq-btn').forEach(b=>b.classList.remove('playing')); setFMStatus("⏹ Stopped."); }
+  function fmToggleMute() { isMuted=!isMuted; audioEl.muted=isMuted; if(gainNode)gainNode.gain.value=isMuted?0:0.04; document.getElementById('muteBtn').textContent=isMuted?"🔊 Unmute":"🔇 Mute"; setFMStatus(isMuted?"🔇 Muted.":"🔊 Unmuted."); }
+  function fmToggleRecord() {
+    if (!isRecording) {
+      ensureSynth(); const dest=audioCtx.createMediaStreamDestination(); if(gainNode)gainNode.connect(dest);
+      chunks=[]; mediaRecorder=new MediaRecorder(dest.stream);
+      mediaRecorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+      mediaRecorder.onstop=()=>{const u=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'})); document.getElementById('recDownloadArea').innerHTML=`<a class="btn btn-green" href="${u}" download="FM_${currentChannel.freq}.webm">⬇ Download Clip</a>`;};
+      mediaRecorder.start(); isRecording=true; document.getElementById('recBtn').textContent="⏹ Stop Rec"; setFMStatus("⏺ Recording...");
+    } else { mediaRecorder.stop(); isRecording=false; document.getElementById('recBtn').textContent="⏺ Record"; setFMStatus("✅ Recorded."); }
+  }
+  function startVoiceFM() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if(!SR) return alert("Use Chrome/Edge.");
+    const rec = new SR(); rec.lang = getSpeechLocale();
+    rec.onresult = e => { const t=e.results[0][0].transcript; const m=["91.1","92.7","93.5","100.8","104.8"].find(f=>t.includes(f)); if(m)selectFM(m); else if(t.toLowerCase().includes("stop"))fmStop(); else setFMStatus(`Heard: "${t}"`); };
+    rec.start();
+  }
+
+  // =========================================================================
+  // DOCTOR, RECHARGE, TRAVEL, RATION, AADHAAR
+  // =========================================================================
+  let lastDoctorSlip = "";
+  async function showTreatment() {
+    const sym = document.getElementById('symptomSelect').value, pInfo = document.getElementById('patientInfo').value.trim() || "Patient";
+    const extra = document.getElementById('customSymptom').value.trim();
+    const db = {
+      fever: { dept:"General Physician", meds:"Paracetamol 500/650mg (as advised), ORS Hydration.", care:"Rest, lukewarm sponging, plenty of fluids." },
+      cold: { dept:"ENT / Physician", meds:"Cetirizine/Levocetirizine, Steam inhalation, Warm saline gargle.", care:"Avoid cold drinks, drink warm water." },
+      acidity: { dept:"Gastroenterologist", meds:"Antacid syrup or Pantoprazole before breakfast (as prescribed).", care:"Light meals; avoid spicy food." },
+      bp: { dept:"Cardiologist", meds:"Requires doctor check before BP medicines.", care:"Reduce salt, track BP daily." },
+      diabetes: { dept:"Endocrinologist", meds:"Requires Fasting/PP Blood Sugar & HbA1c review.", care:"Avoid refined sugar, regular walking." },
+      skin: { dept:"Dermatologist", meds:"Gentle moisturizer, soothing cream.", care:"Keep area clean & dry." }
+    };
+    if (extra) {
+      document.getElementById('doctorOutput').textContent = "🩺 Preparing medical guidance...";
+      const aiDoc = await callLiveAI("You are a helpful medical guidance assistant. Suggest the right doctor specialty, safe general care, and red-flag signs.", `Patient: ${pInfo}. Category: ${sym || 'General'}. Symptoms: ${extra}`);
+      if (aiDoc) {
+        lastDoctorSlip = `🩺 DOCTOR ADVICE SLIP\nPatient: ${pInfo}\nDate: ${new Date().toLocaleString()}\n\n${aiDoc}`;
+        document.getElementById('doctorOutput').textContent = lastDoctorSlip;
+        document.getElementById('docDownloadBtn').classList.remove('hidden'); return;
+      }
+    }
+    if (!sym || !db[sym]) return alert("Select or describe symptoms.");
+    const d = db[sym];
+    lastDoctorSlip = `🩺 DOCTOR & TREATMENT SLIP\nDate: ${new Date().toLocaleString()}\nPatient: ${pInfo}\nNotes: ${extra||'None'}\nSpecialist: ${d.dept}\nMedicine Ref: ${d.meds}\nCare: ${d.care}`;
+    document.getElementById('doctorOutput').textContent = lastDoctorSlip;
+    document.getElementById('docDownloadBtn').classList.remove('hidden');
+  }
+  function downloadDoctorSlip() { downloadText(`Doctor_Advice_${Date.now()}.txt`, lastDoctorSlip); }
+
+  function toggleRechargePlans() { document.getElementById('planChips').style.display = document.getElementById('payAction').value === "Mobile Recharge" ? "block" : "none"; }
+  function setAmount(amt) { document.getElementById('payAmount').value = amt; }
+  function deductWallet(amt) {
+    if (isNaN(amt) || amt <= 0) { alert("Enter valid amount."); return false; }
+    if (amt > wallet) { alert("Insufficient balance."); return false; }
+    wallet -= amt; document.getElementById('walletBalance').textContent = wallet.toFixed(2); return true;
+  }
+  function processPayment() {
+    const action = document.getElementById('payAction').value, sim = document.getElementById('simOperator').value;
+    const cust = document.getElementById('custPhone').value.trim(), amt = parseFloat(document.getElementById('payAmount').value);
+    if (!isPhone(cust)) return alert("Enter valid 10-digit customer mobile.");
+    if (!deductWallet(amt)) return;
+    const txn = "TXN" + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('rechargeOutput').textContent =
+      `✅ ${action.toUpperCase()} SUCCESS (DEMO)\nRef: ${txn}\nCustomer: ${cust} (${sim})\nAmount: ₹${amt.toFixed(2)}\nFrom: ${ADMIN_NAME} (${ADMIN_PHONE})\nTime: ${new Date().toLocaleString()}`;
+    logSMS(cust, `${action} of ₹${amt.toFixed(2)} (${sim}) for ${cust} SUCCESS [Demo]. Paid from ${ADMIN_PHONE}. Ref: ${txn}`, true);
+  }
+
+  let lastTicketText = "";
+  function bookTicket() {
+    const mode = document.getElementById('travelMode').value, name = document.getElementById('travelCustName').value.trim();
+    const phone = document.getElementById('travelCustPhone').value.trim(), from = document.getElementById('travelFrom').value.trim();
+    const to = document.getElementById('travelTo').value.trim(), date = document.getElementById('travelDate').value;
+    const fare = parseFloat(document.getElementById('travelFare').value);
+    if (!name || !isPhone(phone) || !from || !to || !date) return alert("Fill all passenger, 10-digit mobile, route & date fields.");
+    if (!deductWallet(fare)) return;
+    const pnr = "PNR" + Math.floor(1000000 + Math.random() * 9000000);
+    lastTicketText = `🎫 ${mode.toUpperCase()} TICKET (DEMO)\nPNR: ${pnr}\nPassenger: ${name} (${phone})\nRoute: ${from} ➔ ${to}\nDate: ${date}\nFare: ₹${fare.toFixed(2)} (from ${ADMIN_NAME} - ${ADMIN_PHONE})\nBooked: ${new Date().toLocaleString()}`;
+    document.getElementById('travelOutput').textContent = lastTicketText;
+    document.getElementById('ticketDownloadBtn').classList.remove('hidden');
+    logSMS(phone, `${mode} Ticket Confirmed (${from} to ${to}, ${date}). PNR: ${pnr}. ₹${fare.toFixed(2)} paid from ${ADMIN_PHONE}.`, true);
+  }
+  function downloadTicket() { downloadText(`Ticket_${Date.now()}.txt`, lastTicketText); }
+
+  let rationOTP = null, lastRationSlip = "";
+  function sendRationOTP() {
+    const no = document.getElementById('rationNo').value.trim(), phone = document.getElementById('rationPhone').value.trim();
+    if (!no || !isPhone(phone)) return alert("Enter Ration Card Number & 10-digit Customer Mobile.");
+    rationOTP = genOTP();
+    document.getElementById('rationOtpSection').classList.remove('hidden');
+    document.getElementById('rationOtpInput').value = "";
+    document.getElementById('rationOutput').textContent = `📩 OTP sent to ${phone}. Check SMS Inbox below.`;
+    logSMS(phone, `Ration Card Verification OTP: ${rationOTP}`, false);
+  }
+  function verifyRationOTP() {
+    if (!rationOTP || document.getElementById('rationOtpInput').value.trim() !== rationOTP) return alert("❌ Invalid OTP!");
+    const now = new Date();
+    lastRationSlip = `🌾 RATION VERIFIED SLIP (DEMO)\nRation No: ${document.getElementById('rationNo').value.trim()}\nState: ${document.getElementById('rationState').value}\nMobile: ${document.getElementById('rationPhone').value.trim()}\nDate: ${now.toLocaleDateString()} | Time: ${now.toLocaleTimeString()}\nOTP Verified ✅ | Official: https://nfsa.gov.in/`;
+    document.getElementById('rationOutput').textContent = lastRationSlip;
+    document.getElementById('rationDownloadBtn').classList.remove('hidden');
+    rationOTP = null;
+  }
+  function downloadRationSlip() { downloadText(`Ration_Slip_${Date.now()}.txt`, lastRationSlip); }
+
+  let aaOTP = null, aaVerified = false, lastAadhaarSlip = "";
+  function sendAadhaarOTP() {
+    const num = document.getElementById('aaNumber').value.trim(), phone = document.getElementById('aaCurrentPhone').value.trim();
+    if (!isAadhaar(num) || !isPhone(phone)) return alert("Enter 12-digit Aadhaar & 10-digit Mobile.");
+    aaOTP = genOTP(); aaVerified = false;
+    document.getElementById('aaOtpSection').classList.remove('hidden');
+    document.getElementById('aaEditSection').classList.add('hidden');
+    document.getElementById('aaOtpInput').value = "";
+    document.getElementById('aadhaarOutput').textContent = `📩 Aadhaar OTP sent to ${phone} for ${maskAadhaar(num)}.`;
+    logSMS(phone, `Aadhaar Verification OTP for ${maskAadhaar(num)}: ${aaOTP}`, false);
+  }
+  function verifyAadhaarOTP() {
+    if (!aaOTP || document.getElementById('aaOtpInput').value.trim() !== aaOTP) return alert("❌ Invalid Aadhaar OTP!");
+    aaVerified = true; aaOTP = null;
+    document.getElementById('aaEditSection').classList.remove('hidden');
+    document.getElementById('aadhaarOutput').textContent = `✅ OTP Verified! Edit details in Step 3 below.`;
+  }
+  function submitAadhaarUpdate() {
+    if (!aaVerified) return alert("Verify Aadhaar OTP first.");
+    const num = document.getElementById('aaNumber').value.trim(), oldP = document.getElementById('aaCurrentPhone').value.trim();
+    const name = document.getElementById('aaName').value.trim(), newP = document.getElementById('aaNewPhone').value.trim();
+    if (!name || (newP && !isPhone(newP))) return alert("Enter valid Name & 10-digit New Mobile.");
+    const urn = "URN" + Math.floor(10000000 + Math.random() * 90000000);
+    lastAadhaarSlip = `🪪 AADHAAR UPDATE OUTPUT (DEMO)\nURN: ${urn}\nAadhaar: ${maskAadhaar(num)}\nName: ${name}\nType: ${document.getElementById('aaField').value}\nUpdated Mobile: ${newP || oldP}\nDOB/Gender: ${document.getElementById('aaDob').value || 'Unchanged'}\nDetails: ${document.getElementById('aaDetails').value || 'Unchanged'}\nTime: ${new Date().toLocaleString()}\nOfficial UIDAI: https://myaadhaar.uidai.gov.in/`;
+    document.getElementById('aadhaarOutput').textContent = lastAadhaarSlip;
+    document.getElementById('aaDownloadBtn').classList.remove('hidden');
+    logSMS(newP || oldP, `Aadhaar Update Preview (${urn}) generated.`, false);
+  }
+  function downloadAadhaarSlip() { downloadText(`Aadhaar_Update_${Date.now()}.txt`, lastAadhaarSlip); }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initLanguages();
+    jumpToTodayTP();
+  });
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
